@@ -1,4 +1,7 @@
-import PalomarSolution
+module
+
+public import SA3Record
+public import PalomarSolution
 
 /-!
 # Standard Axiom Audit — Pillar 7 (`SA3Record` / `PalomarSolution`)
@@ -20,7 +23,6 @@ SPDX-License-Identifier: Apache-2.0
 #print axioms SA3Record.two_ratio_face_unique_ray
 #print axioms SA3Record.quadKind1Table_well_formed
 #print axioms SA3Record.three_tier_world_record_ledger
-#print axioms PalomarChallenge.target_all_N_atoms_and_objective
-#print axioms PalomarChallenge.target_interval6_sa3_feasibility
+#print axioms PalomarChallenge.target_all_N_atoms_and_interval6_sa3
 #print axioms PalomarChallenge.target_two_face_rigidity
-#print axioms PalomarChallenge.target_record_ladder_and_audit
+#print axioms PalomarChallenge.target_record_ladder_and_gap

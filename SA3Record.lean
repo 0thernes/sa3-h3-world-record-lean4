@@ -1,6 +1,8 @@
-import SA3Record.SA3Defs
-import SA3Record.LowerCert
-import SA3Record.TwoFaceRigidity
+module
+
+public import SA3Record.SA3Defs
+public import SA3Record.LowerCert
+public import SA3Record.TwoFaceRigidity
 
 /-!
 # Root Library for `SA3Record`: World-Record `1616 / 4195` Round-3 Sherali-Adams Bound on `H_3(N)`

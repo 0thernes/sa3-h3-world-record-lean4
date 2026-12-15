@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+
+version: "v0.4"
+
+project:
+  name: "Round-3 Sherali-Adams 1616/4195 Pseudo-Distribution Atom Nonnegativity, Universal Two-Special-Face Affine Rigidity, and Three-Tier Progression on H_3(N) in Zero-Mathlib Lean 4.35.0"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of three theorems on the Round-3 Sherali-Adams
+    LP relaxation SA_3(H_3(N)) of the 3-AP hypergraph: (1) existence of an exact
+    permutation-invariant rational pseudo-distribution y (scaled by D = 4195) achieving
+    all-N singleton density 1616/4195 = 0.3852205006, unconditional all-N nonnegativity of
+    every four-site Sherali-Adams atom saAtom y I J (|I| + |J| <= 4), and full unrestricted
+    Round-3 Sherali-Adams feasibility SARoundSymFeasible 3 3 6 4195 y on [0..5];
+    (2) universal two-special-face affine rigidity proving any two distinct positive integer
+    triple-face ratio constraints force positive 4-tuple gaps (x, y, z) onto a unique
+    positive rational ray (zero continuous degrees of freedom); and (3) exact three-tier
+    rational progression 952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165 closing
+    600917/1017707 = 59.046% of [952/2475, 7776/20165]. Does not solve Erdos Problem #142.
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+  orcid: "0009-0006-8168-9648"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.OC"
+  msc2020:
+    - "11B25"
+    - "90C05"
+    - "05D10"
+    - "03B35"
+    - "68V15"
+
+sources:
+  - title: "A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Affine Rigidity, and Upper-Endpoint Stability"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://doi.org/10.5281/zenodo.25246158"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original formalization and preprint presenting the 12-ratio 1616/4195 pseudo-distribution,
+      all-N four-site atom proof, universal two-face rigidity theorem, and exact cutting-plane
+      upper-endpoint stability.
+  - title: "Erdos Problem #142 (3-AP hypergraph LP/Sherali-Adams relaxations)"
+    contributors:
+      - name: "Paul Erdos"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/142"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Complete zero-Mathlib Lean 4.35.0 formalization of three headline theorems in a
+    self-contained zero-import PalomarChallenge.lean (93 lines), discharged in
+    PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
+    axioms (strictly within [propext, Classical.choice, Quot.sound], 16 audited declarations
+    in VerifyAxioms.lean). Full all-N verification of the 45,382,039 rational affine systems
+    for 3-literal 3-AP lifts over Q and exact cutting-plane LP stability of 7776/20165 on
+    [0, 36] are verified externally by the exact i128 Rust verifier (scripts/sa3_verify_rust.rs)
+    and Python oracle (scripts/verify_oracle.py).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "PalomarChallenge.target_all_N_atoms_and_interval6_sa3"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_two_face_rigidity"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PalomarChallenge.target_record_ladder_and_gap"
+      file: "PalomarSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Inside Lean 4.35.0, all four-site Sherali-Adams atoms are proved nonnegative for ALL N,
+    full Round-3 SA feasibility (including all 3-literal 3-AP lifts) is proved for N = 6,
+    and two-face affine rigidity is proved over all positive integers. Full all-N 3-literal
+    3-AP lift verification across all 45,382,039 rational affine systems is performed
+    externally by the zero-float exact i128 Rust checker (scripts/sa3_verify_rust.rs).
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Alexander Stephen Donahue directed template discovery, Sherali-Adams feasibility
+        formulation, statement fidelity scoping, and multi-kernel / exact-Rust audit standards.
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Zero-Mathlib Lean 4.35.0 (autoImplicit = false), leanchecker, leanchecker-paranoid,
+        con-leche, con-ron, nanoda_bin, Rust 1.94.1 exact i128 verifier, Python oracle.
+      prompting_notes: >-
+        Assisted with Lean 4.35.0 proof engineering, template search, and independent exact
+        Rust/Python verification under human supervision.
+  notes: >-
+    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
+    Lean kernels plus exact i128 Rust and Python oracles and negative tamper controls.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Not externally peer-reviewed. All 3 compared Solution theorems and 16 total declarations
+    in VerifyAxioms.lean audit strictly within [propext, Classical.choice, Quot.sound], pass
+    all six independent Lean kernels, and pass Palomar's reusable submission preflight.
+
+acknowledgements: >-
+  Archived on Zenodo (DOI 10.5281/zenodo.25246158) and Software Heritage
+  (swh:1:snp:adc3d339b619d52a660f9d03e212471bfd447ba7).

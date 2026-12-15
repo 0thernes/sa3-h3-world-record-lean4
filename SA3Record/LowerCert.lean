@@ -1,4 +1,6 @@
-import SA3Record.SA3Defs
+module
+
+public import SA3Record.SA3Defs
 
 /-!
 # Machine-Checked Lower-Bound Theorems for `SA_3(H_3)` World Record `1616/4195`
@@ -25,6 +27,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 200000
+
+@[expose] public section
 
 namespace SA3Record
 

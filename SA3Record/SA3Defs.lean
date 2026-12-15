@@ -1,3 +1,5 @@
+module
+
 /-!
 # Round-3 Sherali-Adams (`SA_3(H_3)`) Definitions and World-Record `1616/4195` Pseudo-Distribution
 
@@ -14,6 +16,8 @@ verbatim `SARoundFeasible` / `SARoundSymFeasible` specification of `SAHierarchyE
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
+
+@[expose] public section
 
 namespace SA3Record
 

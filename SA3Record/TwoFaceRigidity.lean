@@ -1,4 +1,6 @@
-import SA3Record.SA3Defs
+module
+
+public import SA3Record.SA3Defs
 
 /-!
 # Universal Two-Special-Face Affine Rigidity & Three-Tier World-Record Ledger
@@ -31,6 +33,8 @@ world record, using zero Mathlib, zero `sorry`, zero `native_decide`:
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
+
+@[expose] public section
 
 namespace SA3Record
 
