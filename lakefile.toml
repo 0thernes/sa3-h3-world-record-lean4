@@ -1,0 +1,15 @@
+name = "SA3Record"
+version = "1.0.0"
+defaultTargets = ["SA3Record", "PalomarSolution", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "SA3Record"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

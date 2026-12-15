@@ -1,0 +1,29 @@
+{
+  "title": "A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Affine Rigidity & Upper-Endpoint Stability in Lean 4.35.0",
+  "upload_type": "software",
+  "description": "Machine-checked research artifact for Erdos Problem #142 sub-frontier: A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Affine Rigidity & Upper-Endpoint Stability in Lean 4.35.0. Erdos Problem #142 itself remains open. See README.md, CLAIMS.md, LIMITATIONS.md, and CHECKSUMS.sha256 for complete verification boundaries.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Sherali-Adams hierarchy",
+    "3-AP hypergraph",
+    "hyperplane arrangements",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/sa3-h3-world-record-lean4",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

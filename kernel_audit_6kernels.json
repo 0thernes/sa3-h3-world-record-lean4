@@ -1,0 +1,76 @@
+{
+  "project": "07_SA3_H3_WorldRecord_Lean4",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "module": "PalomarSolution",
+  "exported_decls": [
+    "PalomarChallenge.target_all_N_atoms_and_objective",
+    "PalomarChallenge.target_interval6_sa3_feasibility",
+    "PalomarChallenge.target_two_face_rigidity",
+    "PalomarChallenge.target_record_ladder_and_audit",
+    "SA3Record.y1616_perm",
+    "SA3Record.y1616_empty",
+    "SA3Record.y1616_singleton",
+    "SA3Record.y1616_sum_all_N",
+    "SA3Record.no_three_ratio12_faces",
+    "SA3Record.quad_all16_atoms_nonneg",
+    "SA3Record.y1616_all_atoms_nonneg_all_N",
+    "SA3Record.y1616_feasible_interval_6",
+    "SA3Record.sa3_record_ladder_and_gap",
+    "SA3Record.cross3_proportional",
+    "SA3Record.two_ratio_face_unique_ray",
+    "SA3Record.quadKind1Table_well_formed",
+    "SA3Record.three_tier_world_record_ledger"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "kernels_passed": 6,
+  "kernels_total": 6,
+  "all_ok": true,
+  "results": {
+    "1_lean_lake_build": {
+      "ok": true,
+      "rc": 0,
+      "sec": 3.03
+    },
+    "axiom_audit": {
+      "ok": true,
+      "count": 17,
+      "forbidden": [],
+      "sec": 2.02
+    },
+    "2_leanchecker": {
+      "ok": true,
+      "rc": 0,
+      "sec": 61.52
+    },
+    "3_leanchecker_paranoid": {
+      "ok": true,
+      "rc": 0,
+      "sec": 68.4
+    },
+    "leanexport": {
+      "ok": true,
+      "bytes": 18794587,
+      "sec": 1.87,
+      "decls": 17
+    },
+    "4_con_leche": {
+      "ok": true,
+      "rc": 0,
+      "sec": 58.65
+    },
+    "5_con_ron_verified": {
+      "ok": true,
+      "rc": 0,
+      "sec": 5.41
+    },
+    "6_nanoda_bin": {
+      "ok": true,
+      "rc": 0,
+      "sec": 9.19
+    }
+  }
+}

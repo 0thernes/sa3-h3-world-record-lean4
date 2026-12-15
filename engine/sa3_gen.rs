@@ -1,0 +1,160 @@
+// Fast Rust generator of ALL primitive SA_3 lifted inequalities on [0, W] whose canonical patterns
+// have max span <= P_MAX (written to compact binary/text sparse matrix for HiGHS in < 1s!).
+// Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+// SPDX-License-Identifier: Apache-2.0
+use std::collections::HashMap;
+use std::env;
+use std::fs::File;
+use std::io::{BufWriter, Write};
+use std::time::Instant;
+
+fn gcd(mut a: u32, mut b: u32) -> u32 {
+    while b != 0 { let t = a % b; a = b; b = t; }
+    a
+}
+
+#[inline]
+fn canonical_code(sites_in: &[u32; 4], len: usize) -> u64 {
+    let mut s = [0u32; 4];
+    let mut n = 0usize;
+    for i in 0..len {
+        let v = sites_in[i];
+        let mut dup = false;
+        for j in 0..n { if s[j] == v { dup = true; break; } }
+        if !dup { s[n] = v; n += 1; }
+    }
+    for i in 1..n {
+        let key = s[i]; let mut j = i;
+        while j > 0 && s[j - 1] > key { s[j] = s[j - 1]; j -= 1; }
+        s[j] = key;
+    }
+    if n == 0 { return 0; }
+    if n == 1 { return 1; }
+    if n == 2 { return 2; }
+    if n == 3 {
+        let g0 = s[1] - s[0]; let g1 = s[2] - s[1];
+        if g0 == g1 { return u64::MAX; }
+        let g = gcd(g0, g1);
+        let a = g0 / g; let b = g1 / g;
+        let (x, y) = if a <= b { (a, b) } else { (b, a) };
+        return (3u64 << 48) | ((x as u64) << 16) | (y as u64);
+    }
+    if s[0] + s[2] == 2 * s[1] || s[0] + s[3] == 2 * s[1] ||
+       s[0] + s[3] == 2 * s[2] || s[1] + s[3] == 2 * s[2] {
+        return u64::MAX;
+    }
+    let g0 = s[1] - s[0]; let g1 = s[2] - s[1]; let g2 = s[3] - s[2];
+    let g = gcd(gcd(g0, g1), g2);
+    let a = g0 / g; let b = g1 / g; let c = g2 / g;
+    let (x, y, z) = if (a, b, c) <= (c, b, a) { (a, b, c) } else { (c, b, a) };
+    (4u64 << 48) | ((x as u64) << 32) | ((y as u64) << 16) | (z as u64)
+}
+
+#[inline]
+fn pat_span(code: u64) -> u32 {
+    let kind = code >> 48;
+    if kind <= 2 { return 1; }
+    if kind == 3 {
+        let x = ((code >> 16) & 0xFFFF) as u32;
+        let y = (code & 0xFFFF) as u32;
+        return x + y;
+    }
+    let x = ((code >> 32) & 0xFFFF) as u32;
+    let y = ((code >> 16) & 0xFFFF) as u32;
+    let z = (code & 0xFFFF) as u32;
+    x + y + z
+}
+
+fn main() {
+    let args: Vec<String> = env::args().collect();
+    let w_max: u32 = args[1].parse().unwrap();
+    let p_max: u32 = args[2].parse().unwrap();
+    let out_path = &args[3];
+    let t0 = Instant::now();
+
+    let mut rows: HashMap<Vec<(u64, i32)>, [u32; 6]> = HashMap::new();
+    for d in 1..=(w_max / 2) {
+        for a in 0..=(w_max - 2 * d) {
+            let edge = [a, a + d, a + 2 * d];
+            let x_end = if a > 0 { 0 } else { w_max - 2 };
+            for x in 0..=x_end {
+                let gadx = gcd(gcd(a, d), x);
+                for y in (x + 1)..w_max {
+                    let gadxy = gcd(gadx, y);
+                    for z in (y + 1)..=w_max {
+                        if gcd(gadxy, z) > 1 { continue; }
+                        let u = [x, y, z];
+                        // Quick check: precompute all 8 base & 24 ext codes
+                        let mut c_base = [0u64; 8];
+                        let mut c_ext = [[0u64; 3]; 8];
+                        for sm in 0..8usize {
+                            let mut arr = [0u32; 4]; let mut n = 0usize;
+                            if (sm & 1) != 0 { arr[n] = u[0]; n += 1; }
+                            if (sm & 2) != 0 { arr[n] = u[1]; n += 1; }
+                            if (sm & 4) != 0 { arr[n] = u[2]; n += 1; }
+                            let cb = canonical_code(&arr, n);
+                            c_base[sm] = cb;
+                            if cb == u64::MAX {
+                                c_ext[sm] = [u64::MAX; 3];
+                            } else {
+                                for ei in 0..3 {
+                                    arr[n] = edge[ei];
+                                    c_ext[sm][ei] = canonical_code(&arr, n + 1);
+                                }
+                            }
+                        }
+                        for mask in 0..8usize {
+                            if c_base[mask] == u64::MAX { continue; }
+                            let neg_bits = (!mask) & 7;
+                            let mut terms: Vec<(u64, i32)> = Vec::with_capacity(16);
+                            let mut ok_span = true;
+                            let mut sub = neg_bits;
+                            loop {
+                                let sm = mask | sub;
+                                let sgn = if (sub.count_ones() & 1) == 0 { 1i32 } else { -1i32 };
+                                let cb = c_base[sm];
+                                if cb != u64::MAX {
+                                    if pat_span(cb) > p_max { ok_span = false; break; }
+                                    terms.push((cb, 2 * sgn));
+                                }
+                                for ei in 0..3 {
+                                    let ce = c_ext[sm][ei];
+                                    if ce != u64::MAX {
+                                        if pat_span(ce) > p_max { ok_span = false; break; }
+                                        terms.push((ce, -sgn));
+                                    }
+                                }
+                                if !ok_span { break; }
+                                if sub == 0 { break; }
+                                sub = (sub - 1) & neg_bits;
+                            }
+                            if !ok_span { continue; }
+                            terms.sort_unstable_by_key(|x| x.0);
+                            let mut merged: Vec<(u64, i32)> = Vec::with_capacity(terms.len());
+                            for (k, v) in terms {
+                                if let Some(last) = merged.last_mut() {
+                                    if last.0 == k { last.1 += v; continue; }
+                                }
+                                merged.push((k, v));
+                            }
+                            merged.retain(|x| x.1 != 0);
+                            if !merged.is_empty() {
+                                rows.entry(merged).or_insert([a, d, x, y, z, mask as u32]);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    let mut f = BufWriter::new(File::create(out_path).unwrap());
+    for (terms, meta) in &rows {
+        write!(f, "{} {} {} {} {} {}", meta[0], meta[1], meta[2], meta[3], meta[4], meta[5]).unwrap();
+        for (k, v) in terms {
+            write!(f, " {}:{}", k, v).unwrap();
+        }
+        writeln!(f).unwrap();
+    }
+    println!("W={} P={} unique_rows={} ({:.2}s)", w_max, p_max, rows.len(), t0.elapsed().as_secs_f64());
+}

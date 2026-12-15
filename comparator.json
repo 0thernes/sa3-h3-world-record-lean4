@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "PalomarChallenge.target_all_N_atoms_and_objective",
+    "PalomarChallenge.target_interval6_sa3_feasibility",
+    "PalomarChallenge.target_two_face_rigidity",
+    "PalomarChallenge.target_record_ladder_and_audit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

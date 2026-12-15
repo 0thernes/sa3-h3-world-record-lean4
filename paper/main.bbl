@@ -1,0 +1,30 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BloomErdos142}
+Thomas~F. Bloom, \emph{{Erd\H{o}s} problem \#142},
+  \url{https://www.erdosproblems.com/142}, 2026.
+
+\bibitem{Atlas2026}
+Alexander~Stephen Donahue, \emph{{Erd\H{o}s} problem \#142 formalization atlas:
+  Sherali--adams hierarchy exact limits, rook-placement law, and
+  \texttt{Angle14} bounds}, \url{https://github.com/0thernes/erdos-142-atlas},
+  2026.
+
+\bibitem{Roth1953}
+Klaus~F. Roth, \emph{On certain sets of integers}, Journal of the London
+  Mathematical Society \textbf{28} (1953), 104--109.
+
+\bibitem{SA1990}
+Hanif~D. Sherali and Warren~P. Adams, \emph{A hierarchy of relaxations between
+  the continuous and convex hull representations for zero-one programming
+  problems}, SIAM Journal on Discrete Mathematics \textbf{3} (1990), no.~3,
+  411--430.
+
+\end{thebibliography}

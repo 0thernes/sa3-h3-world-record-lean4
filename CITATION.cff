@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Rigidity, and Exact Upper-Endpoint Stability in Lean 4"
+message: "If you use this software, Lean 4 formalization, or exact rational certificate, please cite it as below."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+version: 1.0.0
+date-released: "2026-12-15"
+license: "Apache-2.0"
+url: "https://github.com/0thernes/sa3-h3-world-record-lean4"
+repository-code: "https://github.com/0thernes/sa3-h3-world-record-lean4"
+keywords:
+  - "Erdos Problem 142"
+  - "Sherali-Adams hierarchy"
+  - "3-AP hypergraph"
+  - "Roth theorem"
+  - "Lean 4"
+  - "formal verification"
+  - "exact rational programming"
