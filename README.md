@@ -1,4 +1,4 @@
-# Pillar 7: World-Record `1616/4195` Round-3 Sherali-Adams Lower Bound on `H_3(N)`, Universal Two-Special-Face Rigidity, and Upper-Endpoint Stability
+# Pillar 7: Improved `1616/4195` Round-3 Sherali-Adams Lower Bound on `H_3(N)`, Universal Two-Special-Face Rigidity, and Upper-Endpoint Stability
 
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
@@ -6,11 +6,11 @@
 - **License:** Apache-2.0
 - **Archival Provenance:** Zenodo Concept DOI [`10.5281/zenodo.25246157`](https://doi.org/10.5281/zenodo.25246157) (v1.0.1 Version DOI [`10.5281/zenodo.25246158`](https://doi.org/10.5281/zenodo.25246158), archiving the GitHub release bundle with Lean sources, exact Rust/Python verifiers, and unrefereed PDF/LaTeX preprint) · Software Heritage `swh:1:snp:adc3d339b619d52a660f9d03e212471bfd447ba7` · OpenAIRE `od______2659::b608212f546d59e83d6e8dcbd808ac80`
 - **Dossier Target:** Point 26 & Class-5 Concern #24 (`SA_3(H_3)` asymptotic bracket)
-- **Erdős Problem #142 Status:** **OPEN.** Unrefereed preprint and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). This standalone artifact establishes a new world-record lower bound on the Round-3 Sherali-Adams LP relaxation of the 3-AP hypergraph `H_3(N)`; it does not resolve Erdős Problem #142.
+- **Erdős Problem #142 Status:** **OPEN.** Unrefereed preprint and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). This standalone artifact improves on our prior 6-ratio `Angle14` lower bound (`952/2475`) for the Round-3 Sherali-Adams LP relaxation of the 3-AP hypergraph `H_3(N)`; it does not resolve Erdős Problem #142.
 
-## Breakthrough Summary
+## Summary of Results
 
-We shatter the prior `Angle14` lower bound `952/2475 = 0.384646465...` on the Round-3 Sherali-Adams relaxation `SA_3(H_3(N))/N` across **all `N >= 1`**, establishing a three-tier exact rational record ladder culminating in a 12-ratio pseudo-distribution with 4-digit exact denominator `D = 4195`:
+We improve on the prior 6-ratio `Angle14` lower bound `952/2475 = 0.384646465...` (from `0thernes/erdos-142-atlas`) for the Round-3 Sherali-Adams relaxation `SA_3(H_3(N))/N` across **all `N >= 1`**, establishing a three-tier exact rational ladder culminating in a 12-ratio pseudo-distribution with 4-digit exact denominator `D = 4195`:
 
 | Tier / Baseline | Special Ratios | Exact Density | Decimal | Gap Closed (vs `[952/2475, 7776/20165]`) | Affine Systems Checked |
 |---|---:|---|---:|---:|---:|
@@ -19,7 +19,7 @@ We shatter the prior `Angle14` lower bound `952/2475 = 0.384646465...` on the Ro
 | Prior `Angle14` record | 6 | `952 / 2475` | `0.3846464646` | `0.000%` | `6,528,583` |
 | **Tier 1 (`p7`, new)** | **7** | **`624 / 1621`** | **`0.3849475632`** | **`30.971%`** | **`9,968,299`** |
 | **Tier 2 (`p9`, new)** | **9** | **`2458 / 6383`** | **`0.3850853830`** | **`45.148%`** | **`20,084,431`** |
-| **Tier 3 (`p12`, WORLD RECORD)** | **12** | **`1616 / 4195`** | **`0.3852205006`** | **`59.046%`** | **`45,382,039`** |
+| **Tier 3 (`p12`)** | **12** | **`1616 / 4195`** | **`0.3852205006`** | **`59.046%`** | **`45,382,039`** |
 | `Angle14` Følner upper bound | — | `7776 / 20165` | `0.3856186462` | `100.000%` | Exact opt on `[0,30]` & `[0,36]` |
 
 - **Exact gain over `Angle14`:** `1192 / 2076525 ≈ +0.000574036`.

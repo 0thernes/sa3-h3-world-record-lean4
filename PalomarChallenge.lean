@@ -6,7 +6,7 @@ Copyright (c) 2026 Alexander Stephen Donahue
 
 `PalomarChallenge.lean` — Self-contained, zero-import Palomar Comparator
 statement file (≤1000 lines, ≤100 KiB) specifying the headline theorems on the
-world-record `1616 / 4195` Round-3 Sherali-Adams (`SA_3(H_3)`) lower bound,
+improved `1616 / 4195` Round-3 Sherali-Adams (`SA_3(H_3)`) lower bound,
 universal two-special-face affine rigidity, and exact three-tier progression.
 Intentionally contains `sorry` stubs discharged in `PalomarSolution.lean`.
 -/
@@ -97,7 +97,7 @@ theorem target_two_face_rigidity :
         v.2.1 * x = v.1 * y ∧ v.2.2 * x = v.1 * z ∧ v.2.2 * y = v.2.1 * z := by
   sorry
 
-/-- Target 3: Exact three-tier world-record progression `952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165`
+/-- Target 3: Exact three-tier progression `952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165`
     closing `600917 / 1017707 ∈ (59.046%, 59.047%)` of `[952/2475, 7776/20165]`. -/
 theorem target_record_ladder_and_gap :
     (952 * 1621 < 624 * 2475 ∧ 624 * 6383 < 2458 * 1621 ∧
