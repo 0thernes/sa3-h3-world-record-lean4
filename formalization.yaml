@@ -18,11 +18,14 @@ project:
     rational progression 952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165 closing
     600917/1017707 = 59.046% of [952/2475, 7776/20165]. Does not solve Erdos Problem #142.
   authors:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   responsible_maintainers:
-    - "Alexander Stephen Donahue"
+    - name: "Alexander Stephen Donahue"
+      github: "0thernes"
+      orcid: "0009-0006-8168-9648"
   license: "Apache-2.0"
-  orcid: "0009-0006-8168-9648"
 
 classification:
   arxiv:
@@ -43,9 +46,9 @@ sources:
     type: "original-proof"
     relationship: "other"
     note: >-
-      Original formalization and preprint presenting the 12-ratio 1616/4195 pseudo-distribution,
-      all-N four-site atom proof, universal two-face rigidity theorem, and exact cutting-plane
-      upper-endpoint stability.
+      Original formalization and unrefereed preprint (Concept DOI 10.5281/zenodo.25246157)
+      presenting the 12-ratio 1616/4195 pseudo-distribution, all-N four-site atom proof,
+      universal two-face rigidity theorem, and exact cutting-plane upper-endpoint stability.
   - title: "Erdos Problem #142 (3-AP hypergraph LP/Sherali-Adams relaxations)"
     contributors:
       - name: "Paul Erdos"
@@ -58,13 +61,16 @@ sources:
 status:
   scope: >-
     Complete zero-Mathlib Lean 4.35.0 formalization of three headline theorems in a
-    self-contained zero-import PalomarChallenge.lean (93 lines), discharged in
+    self-contained zero-import PalomarChallenge.lean (108 lines), discharged in
     PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
-    axioms (strictly within [propext, Classical.choice, Quot.sound], 16 audited declarations
-    in VerifyAxioms.lean). Full all-N verification of the 45,382,039 rational affine systems
-    for 3-literal 3-AP lifts over Q and exact cutting-plane LP stability of 7776/20165 on
-    [0, 36] are verified externally by the exact i128 Rust verifier (scripts/sa3_verify_rust.rs)
-    and Python oracle (scripts/verify_oracle.py).
+    axioms. Comparator allowlist is [propext, Classical.choice, Quot.sound]; live
+    `#print axioms` (VerifyAxioms.lean, 16 audited declarations) confirms
+    target_two_face_rigidity depends on [propext, Quot.sound] while
+    target_all_N_atoms_and_interval6_sa3 and target_record_ladder_and_gap depend on
+    [propext, Classical.choice, Quot.sound]. Full all-N verification of the 45,382,039
+    rational affine systems for 3-literal 3-AP lifts over Q and exact cutting-plane LP
+    stability of 7776/20165 on [0, 36] are verified externally by the exact i128 Rust
+    verifier (engine/sa3_verify_rust.rs) and Python oracle (scripts/verify_oracle.py).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -80,12 +86,12 @@ status:
     - declaration: "PalomarChallenge.target_two_face_rigidity"
       file: "PalomarSolution.lean"
       sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      axioms: ["propext", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "PalomarChallenge.target_record_ladder_and_gap"
       file: "PalomarSolution.lean"
       sorry_count: 0
-      axioms: ["propext", "Quot.sound"]
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
 
 fidelity:
@@ -94,14 +100,14 @@ fidelity:
     full Round-3 SA feasibility (including all 3-literal 3-AP lifts) is proved for N = 6,
     and two-face affine rigidity is proved over all positive integers. Full all-N 3-literal
     3-AP lift verification across all 45,382,039 rational affine systems is performed
-    externally by the zero-float exact i128 Rust checker (scripts/sa3_verify_rust.rs).
+    externally by the zero-float exact i128 Rust checker (engine/sa3_verify_rust.rs).
 
 automation:
   methods:
     - method: "manual"
       prompting_notes: >-
         Alexander Stephen Donahue directed template discovery, Sherali-Adams feasibility
-        formulation, statement fidelity scoping, and multi-kernel / exact-Rust audit standards.
+        formulation, statement fidelity scoping, and multi-checker / exact-Rust audit standards.
     - method: "agent"
       models:
         - "Gemini"
@@ -113,18 +119,25 @@ automation:
         Assisted with Lean 4.35.0 proof engineering, template search, and independent exact
         Rust/Python verification under human supervision.
   notes: >-
-    Human-directed, AI-assisted zero-Mathlib formalization verified across six independent
-    Lean kernels plus exact i128 Rust and Python oracles and negative tamper controls.
+    Human-directed, AI-assisted zero-Mathlib formalization verified locally across Lean 4.35.0
+    (and Lean-kernel modes leanchecker --fresh and leanchecker-paranoid --fresh) plus three
+    independent external typecheckers (con-leche, con-ron, nanoda_bin), exact i128 Rust and
+    Python oracles, and negative tamper controls; verified separately in Palomar's sandboxed
+    workflow by Lean's kernel, con-ron, and nanoda_bin.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 3 compared Solution theorems and 16 total declarations
-    in VerifyAxioms.lean audit strictly within [propext, Classical.choice, Quot.sound], pass
-    all six independent Lean kernels, and pass Palomar's reusable submission preflight.
+    Not externally peer-reviewed. All 3 compared Solution theorems and 13 companion
+    declarations in VerifyAxioms.lean audit strictly within [propext, Classical.choice,
+    Quot.sound]. Local checks cover Lean 4.35.0 (plus leanchecker --fresh and
+    leanchecker-paranoid --fresh sharing Lean's kernel) and three independent external
+    typecheckers (con-leche, con-ron, nanoda_bin); Palomar's reusable submission preflight
+    separately verifies Lean's kernel, con-ron, and nanoda_bin.
 
 acknowledgements: >-
-  Archived on Zenodo (DOI 10.5281/zenodo.25246158) and Software Heritage
-  (swh:1:snp:adc3d339b619d52a660f9d03e212471bfd447ba7).
+  Software and unrefereed preprint bundle archived on Zenodo (Concept DOI
+  10.5281/zenodo.25246157; v1.0.1 Version DOI 10.5281/zenodo.25246158) and Software
+  Heritage (swh:1:snp:adc3d339b619d52a660f9d03e212471bfd447ba7).

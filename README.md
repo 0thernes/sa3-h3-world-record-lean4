@@ -4,8 +4,9 @@
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
 - **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
 - **License:** Apache-2.0
+- **Archival Provenance:** Zenodo Concept DOI [`10.5281/zenodo.25246157`](https://doi.org/10.5281/zenodo.25246157) (v1.0.1 Version DOI [`10.5281/zenodo.25246158`](https://doi.org/10.5281/zenodo.25246158), archiving the GitHub release bundle with Lean sources, exact Rust/Python verifiers, and unrefereed PDF/LaTeX preprint) · Software Heritage `swh:1:snp:adc3d339b619d52a660f9d03e212471bfd447ba7` · OpenAIRE `od______2659::b608212f546d59e83d6e8dcbd808ac80`
 - **Dossier Target:** Point 26 & Class-5 Concern #24 (`SA_3(H_3)` asymptotic bracket)
-- **Erdős Problem #142 Status:** **OPEN.** This standalone artifact establishes a new world-record lower bound on the Round-3 Sherali-Adams LP relaxation of the 3-AP hypergraph `H_3(N)`; it does not resolve Erdős Problem #142.
+- **Erdős Problem #142 Status:** **OPEN.** Unrefereed preprint and machine-checked Lean 4 formalization (no peer-reviewed journal DOI). This standalone artifact establishes a new world-record lower bound on the Round-3 Sherali-Adams LP relaxation of the 3-AP hypergraph `H_3(N)`; it does not resolve Erdős Problem #142.
 
 ## Breakthrough Summary
 
@@ -31,7 +32,7 @@ We shatter the prior `Angle14` lower bound `952/2475 = 0.384646465...` on the Ro
 - `SA3Record/SA3Defs.lean` — Zero-Mathlib `SARoundFeasible` / `SARoundSymFeasible` definitions and exact `y1616` (`D = 4195`, 12 ratios, 13 `kind0` + 146 nonzero `kind1` rules).
 - `SA3Record/LowerCert.lean` — Unconditional all-`N` four-site atom nonnegativity (`y1616_all_atoms_nonneg_all_N`), `no_three_ratio12_faces`, concrete `SARoundSymFeasible 3 3 6 4195 y1616`, and exact ladder theorem.
 - `SA3Record/TwoFaceRigidity.lean` — Universal Two-Ratio-Face Affine Rigidity theorem (`two_ratio_face_unique_ray`) and `146`-entry structural audit (`quadKind1Table_well_formed`).
-- `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `comparator.json`, `kernel_audit_6kernels.json` — Palomar-ready targets verified across 6 independent Lean 4.35.0 kernels.
+- `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `comparator.json`, `kernel_audit_6kernels.json` — Palomar-ready targets (3 compared declarations in `PalomarChallenge.lean`, 108 lines, zero local imports). Comparator allowlist is `[propext, Classical.choice, Quot.sound]`; exact live `#print axioms` output: `target_all_N_atoms_and_interval6_sa3` (`[propext, Classical.choice, Quot.sound]`), `target_two_face_rigidity` (`[propext, Quot.sound]`), `target_record_ladder_and_gap` (`[propext, Classical.choice, Quot.sound]`). Locally verified by Lean 4.35.0 (`lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, sharing Lean's kernel) plus three independent external typecheckers (`con-leche`, `con-ron`, `nanoda_bin`); separately verified in Palomar's sandboxed workflow by Lean's kernel, `con-ron`, and `nanoda_bin`.
 - `data/cert_sa3_world_record.json` — Complete machine-readable exact integer certificate (all 3 tiers).
 - `engine/sa3_lower_enum.rs`, `engine/sa3_verify_rust.rs`, `engine/exact_int_*.json`, `engine/exact_opt_*.json` — Multi-threaded exact `i128` affine-arrangement enumerator and standalone `45,382,039`-system verifier.
 - `scripts/verify_six_kernels.py`, `scripts/verify_oracle.py`, `scripts/tamper_test.py` — Independent verification and negative tamper suites.

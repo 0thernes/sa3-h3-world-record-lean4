@@ -3,7 +3,7 @@
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Toolchain:** `leanprover/lean4:v4.35.0` (zero Mathlib dependencies), Python 3.12+, Rust `rustc` (optional for full 45.4M-system all-Q replay)
 
-## 1. Build & Audit Lean 4.35.0 Formalization (6 Independent Kernels)
+## 1. Build & Audit Lean 4.35.0 Formalization (Local Checker Suite)
 
 ```powershell
 lake build SA3Record PalomarSolution VerifyAxioms
@@ -11,7 +11,7 @@ lake env lean VerifyAxioms.lean
 python scripts/verify_six_kernels.py
 ```
 
-Expected: `6/6` kernels PASS (`lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`) with `17/17` audited declarations strictly within `[propext, Classical.choice, Quot.sound]`.
+Expected: `6/6` local checker runs PASS across 4 distinct typechecker implementations (`lean`, `leanchecker --fresh`, and `leanchecker-paranoid --fresh` sharing Lean's kernel, plus independent external checkers `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`) with `16/16` audited declarations strictly within `[propext, Classical.choice, Quot.sound]` (`target_two_face_rigidity` uses `[propext, Quot.sound]`; `target_all_N_atoms_and_interval6_sa3` and `target_record_ladder_and_gap` use `[propext, Classical.choice, Quot.sound]`). Palomar's separate sandboxed workflow independently verifies Lean's kernel, `con-ron --verified`, and `nanoda_bin`.
 
 ## 2. Independent Zero-Float Python Oracle & Negative Tamper Suite
 

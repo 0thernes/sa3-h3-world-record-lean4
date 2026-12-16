@@ -14,4 +14,4 @@
 3. **Exact Two-Ratio-Face Rigidity (`SA3Record/TwoFaceRigidity.lean`):**
    - `two_ratio_face_unique_ray` quantifies universally over ALL `i < j < 4`, ALL positive ratios `p1, q1, p2, q2 > 0`, and ALL positive gap triples `x, y, z > 0`, proving strict positivity of all three cross-product coordinates and exact proportionality without any hidden degeneracy hypotheses.
 4. **Palomar Challenge/Solution Parity (`PalomarChallenge.lean` <-> `PalomarSolution.lean` <-> `comparator.json`):**
-   - All 4 theorem signatures in `PalomarSolution.lean` match `PalomarChallenge.lean` verbatim under `namespace PalomarChallenge` and are audited by `VerifyAxioms.lean` and all 6 independent kernels.
+   - All 3 compared theorem signatures in `PalomarSolution.lean` match zero-import `PalomarChallenge.lean` (108 lines) verbatim under `namespace PalomarChallenge`, are audited by `VerifyAxioms.lean` (`16` total declarations), pass local checks under Lean 4.35.0 (`lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`) and independent external checkers (`con-leche`, `con-ron`, `nanoda_bin`), and pass Palomar's separate sandboxed workflow (`Lean`, `con-ron`, `nanoda_bin`).
