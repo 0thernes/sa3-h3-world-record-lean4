@@ -1,5 +1,11 @@
 # Pillar 7: Improved `1616/4195` Round-3 Sherali-Adams Lower Bound on `H_3(N)`, Universal Two-Special-Face Rigidity, and Upper-Endpoint Stability
 
+## Reproduce the cited edition
+
+[Release v1.0.3](https://github.com/0thernes/sa3-h3-world-record-lean4/releases/tag/v1.0.3) corresponds to [commit 79a3d8564d](https://github.com/0thernes/sa3-h3-world-record-lean4/tree/79a3d8564d5b0de13d059b37412b029aa21e9fd9). The [citation](CITATION.cff) and [release version](VERSION) identify that edition. The version in [lakefile.toml](lakefile.toml) identifies the Lean package and remains 1.0.0. A later checkout can contain editorial changes. For a modified source tree, include its actual commit when reporting a replay.
+
+The deposit links below describe their own archived versions. Automated checks cover the inputs and declarations specified by each verifier. They do not establish research priority or independent peer review.
+
 - **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
 - **Affiliation:** Independent Researcher, Spokane, Washington, USA
 - **Contact / Web / GitHub:** `0_0@0thernes.art` · `https://0thernes.art` · `https://github.com/0thernes`
