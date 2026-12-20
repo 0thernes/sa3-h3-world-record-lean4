@@ -1,32 +1,42 @@
-# Replication Guide — Pillar 7 (`07_SA3_H3_WorldRecord_Lean4`)
+# Reproduce the twelve-ratio study
 
-- **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
-- **Toolchain:** `leanprover/lean4:v4.35.0` (zero Mathlib dependencies), Python 3.12+, Rust `rustc` (optional for full 45.4M-system all-Q replay)
+Start with a clean Git checkout of the desired revision. Run all commands from the repository root. Record `git rev-parse HEAD`. Use Python 3.12, Rust with `rustc` available on PATH and elan with Lean 4.35.0. Python checks use only the standard library. The optional exploratory LP programs use NumPy and SciPy.
 
-## 1. Build & Audit Lean 4.35.0 Formalization (Local Checker Suite)
+## Source and publication checks
 
-```powershell
+```
+python -B scripts/verify_edition.py
+python -B scripts/verify_upper.py
+```
+
+The first command compares the tracked file list to `CHECKSUMS.sha256`, checks both PDF copies, opens the source archive and compares the 13 printed rows with the JSON and Rust constants. The hashes establish consistency with the checked-out revision. Authenticate the revision separately through Git. The second command expands 35 weighted lifts and rejects 35 single-weight mutations. The input is copied from the [pinned Angle14 study](https://github.com/0thernes/erdos-142-atlas/blob/8be1b5432482fc5adaedc55bc7e7a530b051c721/lab/sa3-angle14/upper.json).
+
+## Lean and negative controls
+
+```
+elan toolchain install leanprover/lean4:v4.35.0
 lake build SA3Record PalomarSolution VerifyAxioms
-lake env lean VerifyAxioms.lean
-python scripts/verify_six_kernels.py
+python -B scripts/verify_six_kernels.py --lean-only
+lake env leanchecker --fresh PalomarSolution
+python -B scripts/test_verification.py
+python -B scripts/tamper_test.py
 ```
 
-Expected: `6/6` local checker runs PASS across 4 distinct typechecker implementations (`lean`, `leanchecker --fresh`, and `leanchecker-paranoid --fresh` sharing Lean's kernel, plus independent external checkers `con-leche --verified`, `con-ron --verified`, and `nanoda_bin`) with `16/16` audited declarations strictly within `[propext, Classical.choice, Quot.sound]` (`target_two_face_rigidity` uses `[propext, Quot.sound]`; `target_all_N_atoms_and_interval6_sa3` and `target_record_ladder_and_gap` use `[propext, Classical.choice, Quot.sound]`). Palomar's separate sandboxed workflow independently verifies Lean's kernel, `con-ron --verified`, and `nanoda_bin`.
+The audit expects 16 named declarations and compares the dependencies of each separately. The tampering script checks altered weights and a reversed inequality. A valid control must compile before the script accepts a negative diagnostic. Run with assertions enabled.
 
-## 2. Independent Zero-Float Python Oracle & Negative Tamper Suite
+The optional command `python -B scripts/verify_six_kernels.py` also needs `leanchecker-paranoid`, `leanexport`, `con-leche`, `con-ron` and `nanoda_bin` on PATH, in addition to Lean and `leanchecker`. The six modes include three sharing Lean's kernel. A missing checker fails the requested mode. Current receipts go under `.lake/build/`. The checked-in [legacy receipt](kernel_audit_6kernels.json) is historical.
 
-```powershell
-python scripts/verify_oracle.py
-python scripts/tamper_test.py
+## Independent enumeration
+
+```
+python -B scripts/gen_sa3_defs.py --check
+python -B scripts/verify_oracle.py --full-rust
 ```
 
-Expected: both exit `0`, confirming exact JSON<->Lean sync, the 960-shape bijection over all 3,456 directed pairs, all 16 four-site atoms across all 13 `kind0` + 960 `kind1` classes, all `48,313` concrete Round-3 lifts on `N = 6..10`, exact rational gap closure `600917/1017707 = 59.046169%`, and clean rejection of all 4 tamper attacks (including the tight witness `AP=(0,4,8), I=[], J=[1,3,9]` dropping from `0` to `-9` at `a = 1617`).
+The first check compares the generator output with the current Lean definitions. The second also tests finite intervals, shapes and the exact fractions. With `--full-rust` it compiles the separate verifier from source with overflow checking. Set `SA3_THREADS` to a positive integer to limit worker count. The expected result has 762 planes, 45,382,039 accepted systems, 1,190,217 tight lifts, both minima zero and no negative values. See [the paper](paper/main.pdf) for the additional coverage argument. Omitting `--full-rust` skips the Rust enumeration.
 
-## 3. Full All-Q (`forall N >= 1`) 45,382,039-System Exact `i128` Rust Replay
+## Paper
 
-```powershell
-rustc -O engine/sa3_verify_rust.rs -o sa3_verify_rust.exe
-.\sa3_verify_rust.exe data/cert_sa3_world_record.json
-```
+Use Tectonic with BibTeX support from the `paper` directory. Run `tectonic --keep-intermediates main.tex`. The [source bundle](dist/arxiv_submission.tar.gz) includes the TeX, BibTeX database and rendered bibliography. The [distributed PDF](dist/Donahue_2026_sa3_h3_world_record_lean4.pdf) retains its original filename for link compatibility. Build timestamps and installed fonts can change PDF bytes. Compare content and the source revision.
 
-Expected (`~1.6s` on multi-core CPU): `45,382,039` rational affine systems checked (`min_lift = 0`, `1,190,217` tight lifts, `min_4_atom = 0`, `negatives = 0`, `PASS`).
+The exploratory files `engine/solve_sa3_*.py` are outside the certificate replay. For the cutting-plane search compile `engine/sa3_sep.rs` as `engine/sa3_sep` on Unix or `engine/sa3_sep.exe` on Windows. The stored numerical runs have the [limitations described here](LIMITATIONS.md).

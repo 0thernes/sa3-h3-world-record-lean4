@@ -1,4 +1,4 @@
-// Independent Zero-Float Rust i128 All-Q Verifier for the SA_3(H_3) World Record 1616/4195 (D = 4195).
+// Independent Zero-Float Rust i128 All-Q Verifier for the SA_3(H_3) assignment 1616/4195 (D = 4195).
 // Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
 // Affiliation: Independent Researcher, Spokane, Washington, USA
 // SPDX-License-Identifier: Apache-2.0
@@ -10,6 +10,7 @@
 
 use std::collections::{HashMap, HashSet};
 use std::env;
+use std::convert::TryFrom;
 use std::fs;
 use std::sync::atomic::{AtomicI64, AtomicU64, Ordering};
 use std::time::Instant;
@@ -82,9 +83,9 @@ fn quad_weight(mut sites: [i128; 4], q1_map: &HashMap<(u32, u32, u32), i64>) -> 
         let g1 = sites[2] - sites[1];
         let g2 = sites[3] - sites[2];
         let g = gcd_i128(gcd_i128(g0, g1), g2);
-        let a = (g0 / g) as u32;
-        let b = (g1 / g) as u32;
-        let c = (g2 / g) as u32;
+        let a = u32::try_from(g0 / g).expect("gap outside u32");
+        let b = u32::try_from(g1 / g).expect("gap outside u32");
+        let c = u32::try_from(g2 / g).expect("gap outside u32");
         let key = if a <= c { (a, b, c) } else { (c, b, a) };
         *q1_map.get(&key).unwrap_or(&0)
     } else {
@@ -116,7 +117,8 @@ fn load_q1_from_json(path: &str) -> HashMap<(u32, u32, u32), i64> {
         let col = block[wi..].find(':').unwrap() + wi + 1;
         let end_w = block[col..].find('}').unwrap() + col;
         let w: i64 = block[col..end_w].trim().parse().unwrap();
-        map.insert((nums[0], nums[1], nums[2]), w);
+        assert_eq!(nums.len(), 3, "expected exactly three gaps");
+        assert!(map.insert((nums[0], nums[1], nums[2]), w).is_none(), "duplicate gap key");
         pos = end_w;
     }
     assert_eq!(map.len(), 146, "expected 146 nonzero q1 entries");
@@ -166,7 +168,9 @@ fn main() {
     let n_planes = planes.len();
     assert_eq!(n_planes, 762, "expected 762 affine planes for 12-ratio family");
 
-    let n_threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(8);
+    let available = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    let n_threads = env::var("SA3_THREADS").map(|s| s.parse::<usize>().expect("invalid SA3_THREADS"))
+        .unwrap_or(available).clamp(1, available);
     let total_sys = AtomicU64::new(0);
     let total_neg = AtomicU64::new(0);
     let total_tight = AtomicU64::new(0);
@@ -278,5 +282,6 @@ fn main() {
     assert_eq!(neg, 0, "FAILED: negative slack detected!");
     assert_eq!(ml, 0, "expected sharp min_lift = 0");
     assert_eq!(ma, 0, "expected sharp min_atom = 0");
-    println!("  >>> PASS: SA_3(H_3([N])) / N >= 1616 / 4195 FOR EVERY N >= 1 (0 negatives across 45,382,039 systems)!");
+    assert_eq!(tight, 1_190_217, "unexpected tight lift count");
+    println!("  >>> PASS: 45,382,039 systems checked. See the paper for the coverage argument.");
 }

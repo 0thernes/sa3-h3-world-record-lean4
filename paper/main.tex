@@ -1,144 +1,222 @@
-\documentclass[10pt,reqno]{amsart}
-\usepackage[margin=0.95in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref,microtype}
-\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
-\newcommand{\code}[1]{\texttt{\footnotesize #1}}
-\newcommand{\ub}{\_\allowbreak}
-\emergencystretch=1.5em
-
-\title[A World-Record $1616/4195$ Round-3 Sherali--Adams Lower Bound on $H_3(N)$]{A World-Record $1616/4195$ Round-3 Sherali--Adams Lower Bound on $H_3(N)$, Universal Two-Special-Face Affine Rigidity, and Upper-Endpoint Stability in Lean~4}
-\author{Alexander Stephen Donahue}
-\address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code, exact rational certificates, and machine-checked Lean~4 proofs: Apache-2.0. AI assistance disclosure: Linear-programming search, exact Rust hyperplane-arrangement code, Lean~4 formalization scaffolding, and LaTeX typesetting were assisted by large-language-model tooling; every Lean theorem was independently verified by Lean~4.35.0 and independent proof checkers using standard axioms only, and all $45{,}382{,}039$ affine systems were verified in zero-float exact integer arithmetic.}
-\date{December 15, 2026}
-\subjclass[2020]{Primary 11B25, 90C05; Secondary 05D10, 68V20, 52C35}
-\keywords{Erd\H{o}s Problem \#142, Sherali--Adams hierarchy, 3-AP hypergraph, Roth's theorem, hyperplane arrangements, affine-invariant pseudo-distributions, Lean 4}
-
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A twelve-ratio certificate for the round-three Sherali--Adams relaxation},pdfauthor={Alexander Stephen Donahue}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{remark}[theorem]{Remark}
-
+\newcommand{\SA}{\mathrm{SA}_3}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\emergencystretch=1.5em
+\title[A twelve-ratio certificate for round three]{A twelve-ratio certificate for the round-three Sherali--Adams relaxation of three-term progression avoidance}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\thanks{ORCID \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Unrefereed research note. AI tools assisted with the search, code, proofs and text.}
+\date{December 15, 2026, revised December 20, 2026}
+\subjclass[2020]{Primary 11B25, 90C05. Secondary 05D10, 68V15}
+\keywords{Arithmetic progressions, Sherali--Adams hierarchy, exact arithmetic, Lean}
 \begin{document}
 \begin{abstract}
-Let $\mathrm{SA}_3(H_3(N))$ denote the Round-3 Sherali--Adams linear-programming relaxation of the maximum size of a $3$-term arithmetic-progression-free subset of $\{0,1,\dots,N-1\}$. Previously, the tightest certified asymptotic bracket was $952/2475 \le \liminf \mathrm{SA}_3(H_3(N))/N \le \limsup \mathrm{SA}_3(H_3(N))/N \le 7776/20165$ (the \code{Angle14} six-ratio bound and F\o lner dual certificate, of open width $9704/9981675 \approx 9.722 \times 10^{-4}$). We shatter the lower endpoint across all $N \ge 1$ via a three-tier exact rational progression culminating in a 12-ratio affine-invariant pseudo-distribution $y_{1616}$ of exact integer scale $D = 4195$:
-\[
-\frac{952}{2475} < \frac{624}{1621} < \frac{2458}{6383} < \frac{1616}{4195} \le \frac{\mathrm{SA}_3(H_3(N))}{N} \quad (\forall N \ge 1),
-\]
-achieving density $1616/4195 \approx 0.3852205006$ and closing exactly $600{,}917 / 1{,}017{,}707 \approx 59.046\%$ of the entire open gap. Structurally, we prove a universal \emph{Two-Ratio-Face Affine Rigidity Theorem} in zero-Mathlib Lean~4.35.0: fixing any two distinct triple faces of a $4$-tuple $(x_0 < x_1 < x_2 < x_3)$ to arbitrary positive ratios constrains its gap vector onto a unique strictly positive rational ray ($0$ projective degrees of freedom), so our 12-ratio family requires zero extra quadruple hyperplanes beyond its $762$ triple hyperplanes and partitions all two-special-face $4$-tuples into exactly $960$ canonical shapes (only $146$ carrying nonzero mass). Inside zero-Mathlib Lean~4.35.0 (audited across independent kernels with standard axioms only), we machine-check permutation invariance, normalization, objective $1616N$ for all $N$, unconditional all-$N$ four-site atom nonnegativity, full Round-3 feasibility on $H_3(6)$, universal two-face rigidity, and the exact record ledger. Complementarily, a standalone zero-float \code{i128} Rust verifier certifies all $45{,}382{,}039$ affine systems across $\mathbb{Q}$ ($363{,}056{,}312$ lifts, $0$ negatives, $1{,}190{,}217$ tight lifts) in $1.63$~seconds. Finally, exact cutting-plane linear programming shows that the upper endpoint $7776/20165$ is rigidly optimal over all $572{,}196$ primitive edge-lift rows on $[0,30]$ and remains unchanged across all $1{,}243{,}944$ edge-lift and degree-$4$ atom rows on $[0,36]$. Erd\H{o}s Problem~\#142 itself remains open.
+We study a candidate moment assignment of density $1616/4195$ for
+the round-three Sherali--Adams relaxation of three-term progression
+avoidance. Lean verifies the objective and four-site atoms on every
+interval, full feasibility on six sites, and rigidity for two prescribed
+triple faces. The extension of the edge inequalities to arbitrary intervals
+uses a rational arrangement argument and a separate integer enumeration.
+We give an exact check of a weighted upper inequality in the affine model.
+We withdraw the earlier claim of exact finite-window optimality.
 \end{abstract}
 \maketitle
 
-\section{Introduction and Frontier Context}
-Let $H_3(N)$ be the $3$-uniform hypergraph on $[N] := \{0,1,\dots,N-1\}$ whose edges are nontrivial $3$-term arithmetic progressions $\{a, a+d, a+2d\}$ ($d \ge 1$, $a+2d < N$). By Roth's theorem~\cite{Roth1953}, the independence number satisfies $\alpha(H_3(N)) = r_3(N) = o(N)$, and quantitative bounds on $r_k(N)$ sit at the heart of Erd\H{o}s Problem~\#142~\cite{BloomErdos142}. In sharp contrast, constant-round Sherali--Adams (SA) linear-programming relaxations~\cite{SA1990} fail dramatically to detect Roth decay: for Round~$r$ scaled by an integer denominator $D > 0$, a pseudo-distribution $y : \binom{[N]}{\le r+1} \to \mathbb{Z}$ is Round-$r$ feasible (\code{SARoundSymFeasible}) if $y(\emptyset) = D$, every inclusion--exclusion atom
-\[
-\mathrm{saAtom}(y, I, J) := \sum_{S \subseteq J} (-1)^{|S|} y(I \cup S) \ge 0 \qquad (|I|+|J| \le r+1,\ I \cap J = \emptyset),
-\]
-and every lifted $3$-AP edge inequality satisfies
-\begin{equation}\label{eq:sa-lift}
-2\,\mathrm{saAtom}(y, I, J) - \sum_{t=0}^{2} \mathrm{saAtomMulX}(y, I, J, a + td) \ge 0 \qquad (|I|+|J| \le r),
-\end{equation}
-where $\mathrm{saAtomMulX}(y,I,J,e)$ applies Boolean idempotence ($x_e^2 = x_e$, $x_e(1-x_e) = 0$).
+\section{Problem and scope}
+Write $H_3(N)$ for the hypergraph on $\{0,\dots,N-1\}$ whose edges are
+$\{a,a+d,a+2d\}$ with $d>0$. Its independence number is $o(N)$ by
+Roth's theorem~\cite{Roth1953}. The relaxation~\cite{SA1990} can behave
+differently. The bound below concerns the relaxation. The asymptotic
+question in Erd\H{o}s problem 142~\cite{BloomErdos142} remains open.
 
-For Rounds $0, 1, 2$ on $H_3(N)$, the exact asymptotic limits are $2/3$, $1/2$, and $6/13$~\cite{Atlas2026}. At Round~$3$, the rook-placement baseline yields $8/21$, a single-ratio template gave $53/138$, and the prior \code{Angle14} benchmark~\cite{Atlas2026} established the bracket $[952/2475,\, 7776/20165]$ using six special triple ratios ($1:2, 1:3, 1:7, 1:6, 3:4, 2:7$) on the lower side and a $70$-row F\o lner dual certificate on $[0,30]$ on the upper side. Resolving whether $\mathrm{SA}_3(H_3)$ moves closer to the upper or lower endpoint (Dossier Point~26 and Class-5 Concern~\#24) has remained open.
+For a subset $S$ of at most four sites let $X_S=\prod_{i\in S}x_i$.
+Use the Boolean rule $X_S X_T=X_{S\cup T}$. A scaled moment functional
+$\E$ has $\E(X_S)=y(S)$, with $y(\emptyset)=D>0$. For disjoint
+$I,J$ put $M_{I,J}=X_I\prod_{j\in J}(1-x_j)$. Our round-three convention
+requires
+\begin{align}
+ \E(M_{I,J})&\ge0 &&(|I|+|J|\le4),\label{atom}\\
+ \E\big((2-\textstyle\sum_{i\in e}x_i)M_{I,J}\big)&\ge0
+     &&(|I|+|J|\le3,\ e\in H_3(N)).\label{lift}
+\end{align}
+The objective is $\sum_i y(\{i\})/D$. We denote the maximum by
+$\SA(H_3(N))$.
 
-\begin{table}[ht]
-\centering
-\caption{Asymptotic lower and upper bound progression for $\mathrm{SA}_3(H_3(N))/N$.}
-\label{tab:ladder}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Bound / Family & Ratios & Exact Fraction & Decimal & Gap Closed & Systems / Scope \\
-\midrule
-Rook baseline~\cite{Atlas2026} & $0$ & $8 / 21$ & $0.3809523810$ & --- & All $N \ge 1$ \\
-1-ratio $\mathrm{SA}_3$~\cite{Atlas2026} & $1$ & $53 / 138$ & $0.3840579710$ & --- & All $N \ge 1$ \\
-\code{Angle14} lower~\cite{Atlas2026} & $6$ & $952 / 2475$ & $0.3846464646$ & $0.000\%$ & $6{,}528{,}583$ \\
-\textbf{Tier 1 (\code{p7}, new)} & \textbf{7} & \textbf{624 / 1621} & \textbf{0.3849475632} & \textbf{30.971\%} & $9{,}968{,}299$ \\
-\textbf{Tier 2 (\code{p9}, new)} & \textbf{9} & \textbf{2458 / 6383} & \textbf{0.3850853830} & \textbf{45.148\%} & $20{,}084{,}431$ \\
-\textbf{Tier 3 (\code{p12}, WORLD RECORD)} & \textbf{12} & \textbf{1616 / 4195} & \textbf{0.3852205006} & \textbf{59.046\%} & \textbf{45,382,039} \\
-\code{Angle14} upper~\cite{Atlas2026} & --- & $7776 / 20165$ & $0.3856186462$ & $100.000\%$ & Rigid on $[0,30]$ \& $[0,36]$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{theorem}[Main Results]\label{thm:main}
-Let $y_{1616}$ be the $12$-ratio affine-invariant pseudo-distribution defined in Section~\ref{sec:p12} with denominator $D = 4195$, singleton mass $a = 1616$, pair mass $b = 508$, generic triple mass $t_{\mathrm{gen}} = 116$, $12$ special triple weights, $13$ \code{kind0} quadruple weights, and $146$ nonzero \code{kind1} quadruple weights.
-\begin{enumerate}
-  \item \textbf{Universal Two-Ratio-Face Rigidity (Lean~4.35.0):} For any $4$-tuple with positive gaps $(x,y,z)$ and any two distinct triple faces constrained to arbitrary positive integer ratios $(p_1:q_1)$ and $(p_2:q_2)$, the cross-product vector $(v_x,v_y,v_z)$ of the two face equations is strictly positive in all coordinates and uniquely determines $(x,y,z)$ up to positive scaling (\code{SA3Record.\allowbreak two\ub ratio\ub face\ub unique\ub ray}).
-  \item \textbf{Unconditional All-$N$ Four-Site Atoms and Concrete Feasibility (Lean~4.35.0):} $y_{1616}$ is permutation-invariant, satisfies $y_{1616}(\emptyset) = 4195$ and $\sum_{i=0}^{N-1} y_{1616}(\{i\}) = 1616 N$ for every $N \in \mathbb{N}$, satisfies $0 \le \mathrm{saAtom}(y_{1616}, I, J)$ for \emph{all} $N \in \mathbb{N}$ and all disjoint $|I|+|J| \le 4$ (\code{y1616\ub all\ub atoms\ub nonneg\ub all\ub N}), and is fully Round-3 feasible on $H_3(6)$ (\code{y1616\ub feasible\ub interval\ub 6}).
-  \item \textbf{All-$\mathbb{Q}$ World-Record Lower Bound (Exact \code{i128} Certification):} Across all $45{,}382{,}039$ affine-equivalence configurations of $6$ rational points determined by the $762$-hyperplane arrangement of the $12$ special ratios, every Round-3 AP lift and every four-site atom of $y_{1616}$ is nonnegative ($0$ negatives, $1{,}190{,}217$ tight lifts). Hence
-  \[
-  \frac{\mathrm{SA}_3(H_3(N))}{N} \ge \frac{1616}{4195} = 0.3852205005959\dots \qquad \text{for every } N \ge 1,
-  \]
-  improving \code{Angle14} by $1192/2076525 \approx +5.740 \times 10^{-4}$ and closing $600{,}917 / 1{,}017{,}707 = 59.046169\%$ of the bracket $[952/2475,\, 7776/20165]$.
-  \item \textbf{Upper-Endpoint Rigidity on $[0,30]$ and $[0,36]$:} Exact cutting-plane linear programming proves that $7776/20165$ is the exact global optimum over all $572{,}196$ primitive edge-lift rows on $[0,30]$ ($0$ violations, $\max v = 4.95 \times 10^{-15}$) and remains unchanged across all $1{,}243{,}944$ edge-lift and degree-$4$ atom rows on $[0,36]$.
-\end{enumerate}
+\begin{theorem}[Lean-checked conclusions]\label{formal}
+For the assignment in Section~\ref{weights}, $D=4195$ and
+$\sum_{i<N}y(\{i\})=1616N$. The moments depend only on the set
+of sites. All inequalities~\eqref{atom} hold for every $N$.
+For $N=6$ the assignment also satisfies every inequality~\eqref{lift}.
 \end{theorem}
-
-\begin{remark}[Honest Verification Boundary]
-We explicitly separate kernel-proved and externally verified claims. Inside zero-Mathlib Lean~4.35.0 (checked across six independent kernels with standard axioms only), we formally prove Parts~(1) and~(2), the $146$-entry well-formedness audit (\code{quadKind1Table\ub well\ub formed}), and the exact rational ladder and $59.046\%$ gap-closure inequalities (\code{sa3\ub record\ub ladder\ub and\ub gap}, \code{three\ub tier\ub world\ub record\ub ledger}). Part~(3)'s exhaustive check of all $45{,}382{,}039$ rational affine systems across $\mathbb{Q}$ is certified in zero-float exact \code{i128} integer arithmetic by the standalone Rust verifier \code{engine/sa3\ub verify\ub rust.rs} (which takes only \code{data/cert\ub sa3\ub world\ub record.json} as input and reproduces \code{Angle14}'s $952/2475$ optimum at $0.00$ error), corroborated by an independent zero-float Python oracle on concrete intervals $N \in \{6,7,8,9,10\}$ ($48{,}313$ lifts) and all $1{,}243{,}944$ concrete integer rows on $[0,36]$. Formalizing the $45.4$-million-system hyperplane-arrangement enumerator directly inside the Lean kernel remains future engineering work. Erd\H{o}s Problem~\#142 itself remains open.
-\end{remark}
-
-\section{Universal Two-Ratio-Face Affine Rigidity}\label{sec:rigidity}
-An affine-invariant Round-3 pseudo-distribution assigns moments to sets of size $\le 4$ solely as functions of their affine-equivalence class (invariant under $x \mapsto \lambda x + \tau$ and reflection $x \mapsto -x$). A $3$-subset $\{x_0 < x_1 < x_2\}$ has one projective invariant: the gap ratio $(x_1 - x_0) : (x_2 - x_1)$ (unordered up to reflection). A $4$-subset $\{x_0 < x_1 < x_2 < x_3\}$ with positive gaps $(x, y, z) = (x_1 - x_0, x_2 - x_1, x_3 - x_2)$ has four triple faces with gap pairs
-\[
-F_0 = (x, y), \qquad F_1 = (x, y+z), \qquad F_2 = (x+y, z), \qquad F_3 = (y, z).
-\]
-Fixing a triple face $F_i$ to a directed positive ratio $(p : q)$ imposes a homogeneous linear equation $r_i(p,q) \cdot (x,y,z) = 0$, where $r_0 = (q,-p,0)$, $r_1 = (q,-p,-p)$, $r_2 = (q,q,-p)$, and $r_3 = (0,q,-p)$.
-
-\begin{proposition}[Two-Ratio-Face Rigidity, \code{two\ub ratio\ub face\ub unique\ub ray}]\label{prop:rigidity}
-For any pair of distinct faces $0 \le i < j \le 3$ and any positive integers $p_1, q_1, p_2, q_2 > 0$, let $v = (v_x, v_y, v_z) := r_i(p_1,q_1) \times r_j(p_2,q_2) \in \mathbb{Z}^3$. Then at least one coordinate of $v$ is strictly positive (in particular $v \ne 0$). Consequently, whenever a positive gap triple $(x,y,z) \in \mathbb{Z}_+^3$ satisfies both face equations, all three coordinates of $v$ are strictly positive and
-\[
-v_y x = v_x y, \qquad v_z x = v_x z, \qquad v_z y = v_y z.
-\]
-\end{proposition}
 \begin{proof}
-The algebraic identity \code{cross3\ub proportional} in $\mathbb{Z}$ yields $v_y x = v_x y$, $v_z x = v_x z$, and $v_z y = v_y z$ for any $r_1 \cdot u = r_2 \cdot u = 0$. Checking the six face pairs $(i,j)$ directly gives $v_x = p_1 p_2 > 0$ for $(0,1),(0,2),(0,3)$, $v_z = (q_1+p_1)q_2 > 0$ for $(1,2)$, and $v_z = q_1 q_2 > 0$ for $(1,3),(2,3)$. Positivity of $(x,y,z)$ and proportionality then force $v_x, v_y, v_z > 0$.
+The file \texttt{SA3Record/LowerCert.lean} gives the proofs.
+The singleton rule gives the objective. For four distinct sites write
+$t_i$ for the four triple weights and $q$ for the quadruple weight.
+Expanding the sixteen atoms gives $q$, the four values $t_i-q$,
+the six values $508-t_i-t_j+q$, four singleton expressions of the
+form $1616-3\cdot508+t_i+t_j+t_k-q$, and
+$4195-4\cdot1616+6\cdot508-\sum_i t_i+q$.
+When $q=0$, at most two triples have gap ratio $1:2$ up to
+reflection, as checked by the Lean face lemma. Thus
+$\sum_i t_i\le 2\cdot208+2\cdot168=752<779$. The remaining
+expressions are nonnegative by the same table bounds. The other
+cases use the finite tables. The Lean proof also handles fewer
+sites and permutations. It checks the edge lifts on six sites
+by enumerating the literal choices and transferring them to lists.
 \end{proof}
 
-Proposition~\ref{prop:rigidity} has a decisive algorithmic consequence for all-$\mathbb{Q}$ Sherali--Adams lower bounds. In a $6$-point lifted $3$-AP configuration $\{a, a+d, a+2d\} \cup U$ ($|U| \le 3$), after fixing the $3$-AP to $\{0, 1, 2\}$ by affine invariance, the remaining $3$ free points $(u, v, w) \in \mathbb{Q}^3$ inhabit the arrangement of triple-ratio hyperplanes defined by all $\binom{6}{3} = 20$ triples. Because every quadruple carrying $\ge 2$ special triple faces is already pinned to a discrete projective ray by the intersection of its two triple hyperplanes, \emph{no additional quadruple hyperplanes are ever needed}: every cell, face, edge, and vertex of the triple-hyperplane arrangement has constant quadruple type on its interior.
-
-\section{The 12-Ratio World-Record Certificate \texorpdfstring{$y_{1616}$}{y\_1616}}\label{sec:p12}
-Selecting twelve special triple ratios beyond \code{Angle14}'s six --- specifically adding $1:5, 2:5, 3:5, 1:4, 4:5, 5:7$ to \code{Angle14}'s $1:2, 1:3, 1:7, 1:6, 3:4, 2:7$ --- generates $762$ distinct triple hyperplanes in $\mathbb{Q}^3$ (versus $402$ for \code{Angle14}) and partitions all AP-free two-special-face $4$-tuples into exactly $960$ canonical primitive gap classes $(a,b,c)$ with $\gcd(a,b,c)=1$ and $a \le c$.
-
-Using a $24$-core exact \code{i128} affine-arrangement enumerator (\code{engine/sa3\ub lower\ub enum.rs}) with safe symbolic specialization base $B = 10^7 > 10 \cdot 48 \cdot 12^4$ (leaving $13$ orders of magnitude below \code{i128} overflow), we enumerated all $45{,}382{,}039$ nonempty rational configurations across all dimensions $0, 1, 2, 3$ of the arrangement, producing $2{,}218{,}487$ distinct linear inequalities. Solving the resulting LP and rounding to an exact integer denominator $D = 4195$ yields the sparse certificate $y_{1616}$:
-\begin{itemize}
-  \item Global moments: $D = 4195$, singleton $a = 1616$, pair $b = 508$, generic non-AP triple $t_{\mathrm{gen}} = 116$, AP triple $= 0$.
-  \item Special triple weights (classes $4,\dots,15$) and \code{kind0} quadruple weights (for AP-free $4$-tuples with at most one special face, indexed by max face class $f_{\max} \in \{3, 4, \dots, 15\}$): summarized in Table~\ref{tab:weights}.
-  \item Two-special-face (\code{kind1}) quadruple weights: out of all $960$ canonical shapes, \emph{only $146$ are nonzero} (stored verbatim in \code{SA3Record/SA3Defs.lean} and \code{data/cert\ub sa3\ub world\ub record.json}); the remaining $814$ carry weight $0$. Remarkably, ratios $2:5$ and $4:5$ take triple weight $116 = t_{\mathrm{gen}}$ yet still raise the optimum by unlocking finer two-special-face quadruple classification.
-\end{itemize}
-
+\section{The moment table}\label{weights}
+Singles have mass $1616$ and pairs mass $508$. A triple in arithmetic
+progression has mass zero. Otherwise reduce the two positive consecutive
+gaps to a ratio, identifying reversal. A generic triple has mass $116$.
+Table~\ref{tab} gives every exception and the quadruple rule when
+there is at most one special face. A face is special by its ratio,
+even when the weight equals the generic weight.
 \begin{table}[ht]
-\centering
-\caption{Exact integer triple weights and \code{kind0} quadruple weights ($D = 4195$, $a = 1616$, $b = 508$) of $y_{1616}$.}
-\label{tab:weights}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\centering\small
+\caption{Scaled masses. The quadruple column applies only to sets
+without a progression and with at most one special face.}\label{tab}
+\begin{tabular}{lrr@{\qquad}lrr}
 \toprule
-Class / Ratio & gen & $1:2$ & $1:3$ & $1:7$ & $1:6$ & $3:4$ & $2:7$ & $1:5$ & $2:5$ & $3:5$ & $1:4$ & $4:5$ & $5:7$ \\
+Ratio & Triple & Quad & Ratio & Triple & Quad\\
 \midrule
-Triple weight & $116$ & $208$ & $124$ & $168$ & $112$ & $94$ & $92$ & $96$ & $116$ & $94$ & $112$ & $116$ & $108$ \\
-\code{kind0} quad & $34$ & $74$ & $38$ & $74$ & $22$ & $0$ & $0$ & $10$ & $34$ & $42$ & $34$ & $0$ & $0$ \\
+Generic & 116 & 34 & $1:5$ & 96 & 0\\
+$1:2$ & 208 & 42 & $2:5$ & 116 & 0\\
+$1:3$ & 124 & 32 & $3:5$ & 94 & 42\\
+$1:7$ & 168 & 58 & $1:4$ & 112 & 34\\
+$1:6$ & 112 & 16 & $4:5$ & 116 & 0\\
+$3:4$ & 94 & 0 & $5:7$ & 108 & 0\\
+$2:7$ & 92 & 34 & & & \\
 \bottomrule
 \end{tabular}
 \end{table}
+A quadruple containing a progression has mass zero. With at least
+two special faces and no progression, reduce the three consecutive
+gaps by their gcd, then choose the lexicographically smaller of
+the result and its reversal. The certificate's \texttt{tier3\_p12}
+lists 146 nonzero entries. Every other key has mass zero.
+The Lean definition is in \texttt{SA3Record/SA3Defs.lean}.
 
-\section{Lean 4.35.0 Verification Architecture and Independent Audits}\label{sec:lean}
-Our Lean~4.35.0 formalization (\code{SA3Record}) uses zero Mathlib dependencies and zero \code{native\ub decide}. To prove unconditional all-$N$ four-site atom nonnegativity (\code{y1616\ub all\ub atoms\ub nonneg\ub all\ub N}) without enumerating all $960$ shapes inside the kernel, we combine three clean lemmas:
-\begin{enumerate}
-  \item \textbf{No Three $1:2$ Faces (\code{no\ub three\ub ratio12\ub faces}):} For any positive $(x,y,z)$, at most two of the four triple faces can have ratio $1:2$. Since $w(1:2) = 208$ and every other triple weight is $\le 168$, any four-face sum is at most $2 \cdot 208 + 2 \cdot 168 = 752 \le 779 = D - 4a + 6b$, immediately certifying all $16$ atoms whenever $q = 0$ (covering all $814$ zero-weight \code{kind1} shapes and all AP-containing $4$-tuples in one stroke!).
-  \item \textbf{Finite \code{kind0} and $146$-Entry \code{kind1} Kernel Checks:} \code{all16\ub of\ub kind0} checks all $13$ \code{kind0} patterns by \code{decide}, and \code{quadKind1Table\ub all\ub ok} checks all $146$ nonzero \code{kind1} entries via an associative list lookup (compiling in $<1$~second without a $146$-arm pattern-match explosion).
-  \item \textbf{Concrete Interval Feasibility and Six-Kernel Audit:} \code{y1616\ub feasible\ub interval\ub 6} certifies full \code{SARoundSymFeasible 3 3 6 4195 y1616} on $H_3(6)$. All $17$ exported theorems and all four Palomar challenge targets (\code{PalomarSolution.lean}, \code{comparator.json}) pass \code{VerifyAxioms.lean} strictly within \code{[propext, Classical.choice, Quot.sound]} and are independently audited across six Lean~4.35.0 kernels (\code{lean}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, \code{nanoda\ub bin}).
-\end{enumerate}
+\section{Two-face rigidity and the enumeration}
+For positive consecutive gaps $(x,y,z)$ the four triple faces have gaps
+$(x,y),(x,y+z),(x+y,z),(y,z)$. A directed ratio $p:q$ on face $i$
+has coefficient row
+\[
+ r_0=(q,-p,0),\quad r_1=(q,-p,-p),\quad
+ r_2=(q,q,-p),\quad r_3=(0,q,-p).
+\]
+\begin{proposition}
+If a positive gap triple satisfies two such equations on faces $i<j$,
+then it lies on the ray through $r_i(p_1,q_1)\times r_j(p_2,q_2)$.
+All three coordinates of the cross product are positive.
+\end{proposition}
+\begin{proof}
+For $i=0$ its first coordinate is $p_1p_2$. For $(i,j)=(1,2)$
+its last coordinate is $(q_1+p_1)q_2$. For the other two pairs its
+last coordinate is $q_1q_2$. The product is nonzero and orthogonal
+to both rows. Proportionality to the given positive triple fixes
+the sign. Lean proves this in \texttt{TwoFaceRigidity.lean}.
+\end{proof}
 
-Four negative tamper tests (\code{scripts/tamper\ub test.py}) confirm sharp sensitivity of the certificate: inflating $a = 1616 \mapsto 1617$ drives the tight lift on $N = 10$ with $3$-AP $(0,4,8)$, $I = \emptyset$, $J = \{1,3,9\}$ from slack $0$ to $-9$; perturbing $w(1:2) = 208 \mapsto 209$ drives the same tight lift to $-3$; inflating a \code{kind1} quadruple weight violates four-site atom nonnegativity; and the Lean kernel rejects a false bound claim.
+\paragraph{Reduction for the edge lifts.}
+Translate and scale the edge to $0,1,2$. Three distinct literal sites
+$u,v,w$ may coincide with edge sites. For each lift we need only moments
+on the three sites and on their union with one edge site at a time.
+Hence the relevant triples are the literal triple and the nine choices
+of two literals and one edge site. For every ordering of each triple
+include the equation prescribing a special ratio or an arithmetic
+progression. Also include the nine possible literal--edge coincidences.
+Every moment is determined by the truth values of these equations.
+In particular, when two faces of one quadruple are special, the two
+labelled equations are independent because their supports differ and
+each coefficient on its support is nonzero. Their common solutions
+on four labelled sites have dimension two. Translations and
+dilations of one nonconstant solution span that space. Reversal is
+allowed, so the normalized gap key is fixed.
 
-\section{Upper-Endpoint Rigidity at \texorpdfstring{$7776/20165$}{7776/20165}}
-To probe whether the upper endpoint $7776/20165$ of \code{Angle14} could be lowered by wider local windows or degree-$4$ atom inequalities, we generated all $572{,}196$ primitive edge-lift rows on $[0,30]$ and all $1{,}243{,}944$ edge-lift plus degree-$4$ atom rows on $[0,36]$ (\code{engine/sa3\ub gen.rs}, \code{engine/sa3\ub atoms\ub gen.rs}) and solved the exact cutting-plane LP with HiGHS. On $[0,30]$, the optimum equals $7776/20165 = 0.3856186461691\dots$ with $0$ violations ($\max v = 4.95 \times 10^{-15}$); extending to all $1{,}243{,}944$ rows on $[0,36]$ leaves the optimum completely unchanged at $7776/20165$. Meanwhile, evaluating $y_{1616}$ directly on all $1{,}243{,}944$ integer rows on $[0,36]$ confirms $0$ negatives and $156$ tight rows. Narrowing the remaining open bracket $[1616/4195,\, 7776/20165]$ (width $6736/16918435 \approx 3.98 \times 10^{-4}$) will therefore require either $15+$ ratio lower families or non-local dual templates beyond width $36$.
+\paragraph{Sampling equality patterns.}
+Take a rational configuration and select independent equations spanning
+the ones true there. Complete the three-variable system to full rank
+with coordinate rows, setting the free coordinates to their respective
+values in $(B,B^2,B^3)$ where $B=10^7$. A test equation evaluated by
+Cramer's rule, after multiplication by the determinant, is a polynomial
+in $B$ of degree at most three. Each coefficient is bounded in absolute
+value by $24\cdot 24\cdot12^3<B$: expand the augmented four-row
+determinant, whose three variable columns have entries of magnitude
+at most 12 and whose constant column has coefficients of magnitude at
+most 24. This also covers tests that two literal sites coincide.
+A nonzero polynomial with such integer coefficients cannot vanish at
+$B$, by reduction modulo $B$ after removing initial powers of $B$.
+Thus the sample introduces no new equalities. The three coordinate
+rows used for sampling bring the implementation's list to 762 rows.
+
+\paragraph{Computational conclusion.}
+The Rust program enumerates independent triples of rows, rejects
+coincident literal sites and checks the eight sign choices by
+inclusion--exclusion. Its $45{,}382{,}039$ accepted systems count
+systems with multiplicity, not distinct geometric cells. The recorded
+minimum lift is zero. Shorter literal lists follow by summing the two
+sign choices for extra fresh sites in a larger interval. The assignment
+is consistent under restriction. This argument and the integer replay
+give $\SA(H_3(N))/N\ge1616/4195$ for $N\ge1$. This conclusion relies
+on the sampling argument and the Rust computation outside Lean.
+The all-interval part of Theorem~\ref{formal} covers atoms and
+the objective only.
+
+\section{Upper inequality and correction}\label{correction}
+In the normalized affine model let $p$ denote singleton mass and
+$q$ the quadruple mass with primitive gaps $(2,9,12)$ up to reversal.
+Identify translates, rescalings and reflections. Set moments
+containing a progression to zero. These vanish because lifting an
+edge by its three sites forces its triple moment to be nonpositive,
+while atom inequalities give nonnegativity and monotonicity.
+The 35 weighted lifts in \texttt{data/angle14-upper.json} come from
+the Atlas~\cite{Atlas2026}. Each row lists an integer weight, an
+edge start and step, three ordered literal sites and a three-bit
+mask for positive literals, with the first site in the low bit.
+Expanding~\eqref{lift} and collecting coefficients gives
+\[
+ 0\le \sum_j w_j L_j=7776-20165p-54q .
+\]
+The integer check in \texttt{scripts/verify\_upper.py} reproduces
+this identity. Since $q\ge0$, it gives $p\le7776/20165$ in this
+model. The transfer to an asymptotic statement is a separate
+question from this finite calculation.
+
+The previous edition described exact optimality on $[0,30]$ and
+$[0,36]$. We withdraw that claim. The saved floating-point runs
+report violation counts of 0 for \texttt{W30\_P30}, 102137 for
+\texttt{ATOMS\_W30\_P30} and 237595 for \texttt{W36\_P36}.
+None provides a matching exact feasible assignment. The upper
+inequality alone does not establish attainment.
+
+For comparison with the Atlas baseline the exact arithmetic is
+\[
+\frac{952}{2475}<\frac{624}{1621}<\frac{2458}{6383}
+ <\frac{1616}{4195}<\frac{7776}{20165}.
+\]
+The change from the first to the fourth fraction is $1192/2076525$,
+or $600917/1017707$ of this particular comparison interval.
+The remaining difference is $6736/16918435$. These identities
+carry no claim of priority or present-day optimality.
+
+\section{Verification}
+The Lean 4.35.0 build uses the standard library. The audit requests
+16 dependency reports including three comparison targets. The
+challenge file contains statement placeholders. The solutions are in
+\texttt{PalomarSolution.lean}. Run the checks in \texttt{REPLICATION.md}
+from a pinned revision, including the independent integer replay
+before relying on the general lift calculation. The Python oracle
+also checks finite intervals through ten sites. The recorded
+historical checker report belongs to an earlier declaration set.
 
 \bibliographystyle{amsplain}
 \bibliography{refs}

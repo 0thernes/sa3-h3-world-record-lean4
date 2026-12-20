@@ -1,4 +1,4 @@
-name: Verify Lean 4.35.0 & Axioms
+name: Check proofs, computations and paper
 
 on:
   push:
@@ -6,19 +6,39 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SA3_THREADS: "2"
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
-      - name: Install elan and Lean 4.35.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate tracked digests, publication sources and weights
+        run: python -B scripts/verify_edition.py
+      - name: Check the exact upper inequality and weight mutations
+        run: python -B scripts/verify_upper.py
+      - name: Check the moment assignment and replay integer enumeration
+        run: python -B scripts/verify_oracle.py --full-rust
+      - name: Install elan and pinned Lean
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Build SA3Record, PalomarSolution, VerifyAxioms & Audit Axioms
+          curl --retry 3 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Build Lean solutions and the dependency audit
+        run: lake build SA3Record PalomarSolution VerifyAxioms
+      - name: Check each of the 16 named dependency reports
+        run: python -B scripts/verify_six_kernels.py --lean-only
+      - name: Replay the solution with the Lean kernel
+        run: lake env leanchecker --fresh PalomarSolution
+      - name: Run regression and tampering tests
         run: |
-          lake build SA3Record PalomarSolution VerifyAxioms
-          OUT=$(lake env lean VerifyAxioms.lean)
-          echo "$OUT"
-          echo "$OUT" | grep -q "depends on axioms:\|does not depend on any axioms"
-          ! echo "$OUT" | grep -qE "sorryAx|ofReduceBool|trustCompiler"
+          python -B scripts/test_verification.py
+          python -B scripts/tamper_test.py

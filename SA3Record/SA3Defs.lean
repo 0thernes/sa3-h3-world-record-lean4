@@ -1,7 +1,7 @@
 module
 
 /-!
-# Round-3 Sherali-Adams (`SA_3(H_3)`) Definitions and World-Record `1616/4195` Pseudo-Distribution
+# Round-3 Sherali-Adams (`SA_3(H_3)`) Definitions and the `1616/4195` Pseudo-Distribution
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington, USA
@@ -11,7 +11,7 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide` definitions match
 verbatim `SARoundFeasible` / `SARoundSymFeasible` specification of `SAHierarchyExact` and
 `RookFolnerSA`, together with the exact integer-scaled (`D = 4195`) affine-invariant
 12-ratio pseudo-distribution `y1616` achieving singleton density `1616 / 4195 ≈ 0.3852205006`
-(closing `59.05%` of the open `[952/2475, 7776/20165]` bracket for all `N ≥ 1`).
+(about `59.05%` of the way from `952/2475` to `7776/20165`).
 -/
 
 set_option autoImplicit false
@@ -322,7 +322,7 @@ def y1616Sorted : List Nat → Int
   | [x0, x1, x2, x3] => quadWeightGaps (x1 - x0) (x2 - x1) (x3 - x2)
   | _ => 0
 
-/-- The world-record Round-3 Sherali-Adams pseudo-distribution `y1616` (`D = 4195`, `a = 1616`). -/
+/-- The Round-3 Sherali-Adams pseudo-distribution `y1616` (`D = 4195`, `a = 1616`). -/
 def y1616 (L : List Nat) : Int :=
   y1616Sorted (sortDedup L)
 

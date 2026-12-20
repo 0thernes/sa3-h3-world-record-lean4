@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "A 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Rigidity, and Exact Upper-Endpoint Stability in Lean 4"
-message: "If you use this software, Lean 4 formalization, or exact rational certificate, please cite it as below."
+title: "A twelve-ratio certificate for the round-three Sherali–Adams relaxation of three-term progression avoidance"
+message: "This citation identifies v1.0.3. For the corrected paper and replay code, include the exact source commit and see CHANGELOG.md."
 type: software
 authors:
   - family-names: "Donahue"

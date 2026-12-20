@@ -1,14 +1,32 @@
 #!/usr/bin/env python3
 """Generate SA3Record/SA3Defs.lean deterministically from data/cert_sa3_world_record.json."""
+import argparse
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / "data" / "cert_sa3_world_record.json").read_text(encoding="utf-8"))["tier3_p12"]
 q1 = data["q1_nonzero"]
+# The table is generated. Refuse to silently retain stale fixed parameters.
+if [data[k] for k in ("D", "a", "b", "gen_t")] != [4195, 1616, 508, 116]:
+    raise ValueError("The certificate has unexpected moments.")
+if data["ratios"] != [[1,2],[1,3],[1,7],[1,6],[3,4],[2,7],[1,5],[2,5],[3,5],[1,4],[4,5],[5,7]]:
+    raise ValueError("The certificate has unexpected ratios.")
+if data["tri_weights"] != [208,124,168,112,94,92,96,116,94,112,116,108]:
+    raise ValueError("The triple weights have changed.")
+if data["q0"] != [{"faces": [3,3,3,i], "w": v}
+                   for i,v in enumerate([34,42,32,58,16,0,34,0,0,42,34,0,0],3)]:
+    raise ValueError("The generic quadruple weights have changed.")
+if len(q1) != 146 or len({tuple(e["gaps"]) for e in q1}) != 146:
+    raise ValueError("Expected exactly 146 distinct gap triples.")
+if any(len(e["gaps"]) != 3 or any(type(x) is not int or x <= 0 for x in [*e["gaps"], e["w"]])
+       for e in q1):
+    raise ValueError("Expected three positive integer gaps and a positive integer weight.")
 
-header = """/-!
-# Round-3 Sherali-Adams (`SA_3(H_3)`) Definitions and World-Record `1616/4195` Pseudo-Distribution
+header = """module
+
+/-!
+# Round-3 Sherali-Adams (`SA_3(H_3)`) Definitions and the `1616/4195` Pseudo-Distribution
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington, USA
@@ -18,11 +36,13 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide` definitions match
 verbatim `SARoundFeasible` / `SARoundSymFeasible` specification of `SAHierarchyExact` and
 `RookFolnerSA`, together with the exact integer-scaled (`D = 4195`) affine-invariant
 12-ratio pseudo-distribution `y1616` achieving singleton density `1616 / 4195 ≈ 0.3852205006`
-(closing `59.05%` of the open `[952/2475, 7776/20165]` bracket for all `N ≥ 1`).
+(about `59.05%` of the way from `952/2475` to `7776/20165`).
 -/
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
+
+@[expose] public section
 
 namespace SA3Record
 
@@ -189,13 +209,27 @@ def y1616Sorted : List Nat → Int
   | [x0, x1, x2, x3] => quadWeightGaps (x1 - x0) (x2 - x1) (x3 - x2)
   | _ => 0
 
-/-- The world-record Round-3 Sherali-Adams pseudo-distribution `y1616` (`D = 4195`, `a = 1616`). -/
+/-- The Round-3 Sherali-Adams pseudo-distribution `y1616` (`D = 4195`, `a = 1616`). -/
 def y1616 (L : List Nat) : Int :=
   y1616Sorted (sortDedup L)
 
 end SA3Record
 """
 
-out = ROOT / "SA3Record" / "SA3Defs.lean"
-out.write_text(header + body + footer, encoding="utf-8")
-print(f"Wrote {out} ({len((header + body + footer).splitlines())} lines)")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare with the existing module without rewriting it")
+    args = parser.parse_args()
+    out = ROOT / "SA3Record" / "SA3Defs.lean"
+    generated = header + body + footer
+    if args.check:
+        if out.read_text(encoding="utf-8") != generated:
+            raise SystemExit("The Lean module differs from the generated definitions.")
+        print("The Lean definitions match the generator and certificate.")
+    else:
+        out.write_bytes(generated.encode("utf-8"))
+        print(f"Wrote {out.name} ({len(generated.splitlines())} lines)")
+
+
+if __name__ == "__main__":
+    main()

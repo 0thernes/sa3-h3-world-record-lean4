@@ -9,14 +9,14 @@ project:
     Zero-Mathlib Lean 4.35.0 formalization of three theorems on the Round-3 Sherali-Adams
     LP relaxation SA_3(H_3(N)) of the 3-AP hypergraph: (1) existence of an exact
     permutation-invariant rational pseudo-distribution y (scaled by D = 4195) achieving
-    all-N singleton density 1616/4195 = 0.3852205006, unconditional all-N nonnegativity of
+    all-N singleton density 1616/4195 (approximately 0.3852205006), unconditional all-N nonnegativity of
     every four-site Sherali-Adams atom saAtom y I J (|I| + |J| <= 4), and full unrestricted
     Round-3 Sherali-Adams feasibility SARoundSymFeasible 3 3 6 4195 y on [0..5];
     (2) universal two-special-face affine rigidity proving any two distinct positive integer
     triple-face ratio constraints force positive 4-tuple gaps (x, y, z) onto a unique
     positive rational ray (zero continuous degrees of freedom); and (3) exact three-tier
     rational progression 952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165 closing
-    600917/1017707 = 59.046% of [952/2475, 7776/20165]. Does not solve Erdos Problem #142.
+    600917/1017707 (approximately 59.046%) of [952/2475, 7776/20165]. Does not solve Erdos Problem #142.
   authors:
     - name: "Alexander Stephen Donahue"
       github: "0thernes"
@@ -46,7 +46,7 @@ sources:
     note: >-
       Original formalization and unrefereed preprint (Concept DOI 10.5281/zenodo.25246157)
       presenting the 12-ratio 1616/4195 pseudo-distribution, all-N four-site atom proof,
-      universal two-face rigidity theorem, and exact cutting-plane upper-endpoint stability.
+      and two-face rigidity theorem. The current revision withdraws the original claim of exact upper-endpoint stability.
   - title: "Erdos Problem #142 (3-AP hypergraph LP/Sherali-Adams relaxations)"
     contributors:
       - name: "Paul Erdos"
@@ -58,17 +58,16 @@ sources:
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 formalization of three headline theorems in a
-    self-contained zero-import PalomarChallenge.lean (108 lines), discharged in
+    The three Lean 4.35.0 comparison statements are specified in the
+    comparison file PalomarChallenge.lean (statement placeholders), discharged in
     PalomarSolution.lean with zero sorry, zero admit, zero native_decide, and zero custom
     axioms. Comparator allowlist is [propext, Classical.choice, Quot.sound]; live
     `#print axioms` (VerifyAxioms.lean, 16 audited declarations) confirms
     target_two_face_rigidity depends on [propext, Quot.sound] while
     target_all_N_atoms_and_interval6_sa3 and target_record_ladder_and_gap depend on
-    [propext, Classical.choice, Quot.sound]. Full all-N verification of the 45,382,039
-    rational affine systems for 3-literal 3-AP lifts over Q and exact cutting-plane LP
-    stability of 7776/20165 on [0, 36] are verified externally by the exact i128 Rust
-    verifier (engine/sa3_verify_rust.rs) and Python oracle (scripts/verify_oracle.py).
+    [propext, Classical.choice, Quot.sound]. The all-interval edge-lift conclusion depends
+    on the written coverage argument and the external integer enumeration. A separate
+    signed sum checks the affine upper inequality, leaving attainment open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -117,23 +116,18 @@ automation:
         Assisted with Lean 4.35.0 proof engineering, template search, and independent exact
         Rust/Python verification under human supervision.
   notes: >-
-    Human-directed, AI-assisted zero-Mathlib formalization verified locally across Lean 4.35.0
-    (and Lean-kernel modes leanchecker --fresh and leanchecker-paranoid --fresh) plus three
-    independent external typecheckers (con-leche, con-ron, nanoda_bin), exact i128 Rust and
-    Python oracles, and negative tamper controls; verified separately in Palomar's sandboxed
-    workflow by Lean's kernel, con-ron, and nanoda_bin.
+    AI tools including OpenAI Codex assisted with the verification scripts and
+    the corrections to the documentation and preprint. The historical audit
+    describes an earlier declaration list.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Alexander Stephen Donahue"
   notes: >-
-    Not externally peer-reviewed. All 3 compared Solution theorems and 13 companion
-    declarations in VerifyAxioms.lean audit strictly within [propext, Classical.choice,
-    Quot.sound]. Local checks cover Lean 4.35.0 (plus leanchecker --fresh and
-    leanchecker-paranoid --fresh sharing Lean's kernel) and three independent external
-    typecheckers (con-leche, con-ron, nanoda_bin); Palomar's reusable submission preflight
-    separately verifies Lean's kernel, con-ron, and nanoda_bin.
+    Unrefereed. VerifyAxioms.lean requests three comparison targets and thirteen
+    companion declarations. The external integer computation is separate.
+    See REPLICATION.md for local replay and optional checker requirements.
 
 acknowledgements: >-
   Software and unrefereed preprint bundle archived on Zenodo (Concept DOI

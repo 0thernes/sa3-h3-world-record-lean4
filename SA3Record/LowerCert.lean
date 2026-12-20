@@ -3,7 +3,7 @@ module
 public import SA3Record.SA3Defs
 
 /-!
-# Machine-Checked Lower-Bound Theorems for `SA_3(H_3)` World Record `1616/4195`
+# Machine-Checked Lower-Bound Theorems for `SA_3(H_3)` `1616/4195`
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington, USA
@@ -17,9 +17,9 @@ Zero-Mathlib, zero-`sorry`, zero-`admit`, zero-`native_decide` Lean 4.35.0 proof
 3. Unconditional all-`N` four-site Sherali-Adams atom nonnegativity `y1616_all_atoms_nonneg_all_N`:
    for EVERY `N : Nat` and EVERY disjoint nodup `I, J` with `I.length + J.length ≤ 4`,
    `0 ≤ saAtom y1616 I J`.
-4. Exact unrestricted Round-3 Sherali-Adams feasibility `y1616_feasible_interval_8` on `[0..7]`
+4. Exact unrestricted Round-3 Sherali-Adams feasibility `y1616_feasible_interval_6` on `[0..5]`
    (checking every 3-literal 3-AP lift and every 4-site atom inside the Lean 4 kernel).
-5. Strict world-record progression & `59.046%` gap-reduction theorem `sa3_record_ladder_and_gap`:
+5. Strict rational progression & `59.046%` gap-reduction theorem `sa3_record_ladder_and_gap`:
    `8/21 < 53/138 < 952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165`.
 -/
 
@@ -1303,7 +1303,7 @@ theorem y1616_feasible_interval_6 : SARoundSymFeasible 3 3 6 D1616 y1616 := by
                 · by_cases h : u2 ∈ I; · simp [b2, h] at hv
                   · simp [b2, h] at hv; rw [hv]; exact hu2_ij.resolve_left h
 
-/-! ## Section 4. Strict World-Record Ladder & `59.046%` Gap-Reduction Theorem -/
+/-! ## Section 4. Strict Ladder & `59.046%` Gap-Reduction Theorem -/
 
 /-- Exact rational comparison chain certifying the three-tier improvement over `Angle14`
     (`952/2475 < 624/1621 < 2458/6383 < 1616/4195 < 7776/20165`) and > 59.04% gap closure. -/

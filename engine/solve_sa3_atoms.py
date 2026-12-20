@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-True Full Sherali-Adams Round-3 LP on H_3([N]):
+Floating-point search in the affine moment model for round three.
 Includes BOTH:
   (A) Degree-4 atom nonnegativity: prod_{i in I} x_i * prod_{j in J} (1 - x_j) >= 0 (|I u J| <= 4)
   (B) Lifted edge inequalities:   prod_{i in I} x_i * prod_{j in J} (1 - x_j) * (2 - x_a - x_{a+d} - x_{a+2d}) >= 0 (|I u J| <= 3)
-Uses HiGHS sparse simplex to beat Angle14 (7776/20165 = 0.385618646169) and check convergence to 952/2475!
+HiGHS output is a numerical diagnostic. A proof of attainment needs an exact witness.
 """
 from __future__ import annotations
 import json, time

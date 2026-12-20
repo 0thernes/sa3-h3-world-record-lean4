@@ -1,14 +1,21 @@
-# Limitations & Honest Verification Boundaries — Pillar 7 (`07_SA3_H3_WorldRecord_Lean4`)
+# Evidence limits and corrections
 
-- **Author:** Alexander Stephen Donahue (`ORCID: 0009-0006-8168-9648`)
-- **Affiliation:** Independent Researcher, Spokane, Washington, USA
-- **License:** Apache-2.0
+## What the solver logs establish
 
-## Explicit Scope Boundaries
+The file names below are historical. They contain floating-point objectives and dual multipliers. The recorded `n_viol` values are diagnostics for their respective runs.
 
-1. **Erdős Problem #142 remains OPEN.** Establishing `lim inf_{N -> inf} SA_3(H_3(N))/N >= 1616/4195` resolves the Round-3 Sherali-Adams LP lower frontier (and directly answers Dossier Point 26 & Class-5 Concern #24), proving that Round-3 Sherali-Adams cannot drop below `0.3852205` — far above the true asymptotic density `0` of 3-AP-free sets (Roth's theorem). It does not bound `r_k(N)` or resolve Erdős Problem #142.
-2. **Split between Lean 4 kernel proofs and exact all-Q Rust verification:**
-   - **Inside the Lean 4.35.0 kernel (6/6 independent checkers):** We prove permutation invariance, normalization (`D = 4195`), exact objective `1616 * N` for all `N`, **unconditional all-`N` four-site atom nonnegativity (`y1616_all_atoms_nonneg_all_N`)**, concrete full `SARoundSymFeasible 3 3 6 4195 y1616`, **universal two-ratio-face affine rigidity (`two_ratio_face_unique_ray`)**, structural well-formedness of all `146` nonzero `kind1` rules, and the exact rational ladder / `59.046%` gap-closure inequalities.
-   - **Outside Lean 4 (exact zero-float `i128` Rust verifier + independent Python zero-float oracle):** Full all-`N` (`forall N >= 1`) Round-3 AP-lift nonnegativity across all **45,382,039** rational affine systems (`363,056,312` lifts) of the 762-hyperplane 6-point arrangement is certified in zero-float exact `i128` arithmetic by `engine/sa3_verify_rust.rs` (running in `1.63s` directly from `data/cert_sa3_world_record.json`) and cross-checked by `scripts/verify_oracle.py` over concrete intervals `N = 6..10` (`48,313` lifts) plus all `1,243,944` concrete integer rows on `[0, 36]` (`min_slack = 0`, `0` negatives). Formalizing the 45.4-million-system affine hyperplane arrangement enumeration directly inside the Lean 4 kernel remains an explicit future engineering milestone.
-3. **Remaining asymptotic bracket `[1616/4195, 7776/20165]`:** Our `p12` record closes **`59.046169%`** (`600917 / 1017707`) of the gap from `Angle14`'s `952/2475` to `7776/20165`, leaving an open width of `6736 / 16918435 ≈ 0.000398146`. The upper endpoint `7776/20165` was proved stable over all `1,243,944` edge-lift + degree-4 atom rows on `[0, 36]`, suggesting that either `lim SA_3(H_3(N))/N` lies very close to `7776/20165` or requires wider windows (`W > 36`) / non-local dual templates.
-4. **AI-Assistance Disclosure:** Computational LP exploration, Rust exact affine-arrangement enumeration, Lean 4 proof engineering, and LaTeX typesetting were conducted with AI-agent assistance; every Lean theorem is verified by 6 independent type-checkers (`lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`) with standard axioms only, and every rational claim is independently verified in zero-float arithmetic.
+| Saved run | Reported violations |
+|---|---:|
+| [W30_P30](engine/exact_opt_W30_P30.json) | 0 |
+| [ATOMS_W30_P30](engine/exact_opt_ATOMS_W30_P30.json) | 102137 |
+| [W36_P36](engine/exact_opt_W36_P36.json) | 237595 |
+
+A zero count at a numerical tolerance does not prove exact feasibility. A nonzero count in one run does not rule out a different feasible solution. The exact [Angle14 row sum](scripts/verify_upper.py) proves an upper inequality for normalized, affine-invariant moments. To claim equality one would also need a matching feasible assignment in precisely the same model. Transfer to the unrestricted asymptotic problem needs a separate argument.
+
+## Verification boundaries
+
+* The Lean theorem on full feasibility fixes $N=6$. The all-interval atom theorem covers total literal size at most four. Edge lifts for arbitrary length use the separate sampling argument and Rust verifier.
+* The integer program counts nonsingular systems with distinct literal sites. It can encounter one geometric configuration more than once. The output count is a regression check, not a proof of coverage.
+* The fixed Rust verifier uses built-in scalar, ratio and one-face weights. It reads the two-face table from the JSON file. Run the companion oracle as well. Editing the JSON alone does not define a new Rust assignment.
+* The [historical checker receipt](kernel_audit_6kernels.json) predates the current list of 16 declarations. Lean and its replay modes share a kernel. A local build cannot attest that a hosted service accepted a specific revision.
+* AI tools assisted with search, implementation, proofs, editorial corrections and verification. No external peer review or priority determination is claimed.

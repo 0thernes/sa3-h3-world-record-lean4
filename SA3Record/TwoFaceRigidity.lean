@@ -3,14 +3,14 @@ module
 public import SA3Record.SA3Defs
 
 /-!
-# Universal Two-Special-Face Affine Rigidity & Three-Tier World-Record Ledger
+# Universal Two-Special-Face Affine Rigidity & Three-Tier Ledger
 
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington, USA
 SPDX-License-Identifier: Apache-2.0
 
 Proves two structural theorems underlying the `1616 / 4195` Round-3 Sherali-Adams (`SA_3(H_3)`)
-world record, using zero Mathlib, zero `sorry`, zero `native_decide`:
+construction, using zero Mathlib, zero `sorry`, zero `native_decide`:
 
 1. **Universal Two-Ratio-Face Rigidity (`two_ratio_face_unique_ray`)**:
    For ANY positive gap triple `(x, y, z) ∈ ℕ_+^3` and ANY two distinct triple faces among the
@@ -242,7 +242,7 @@ theorem quadKind1Table_well_formed :
     - Prior `Angle14` 6-ratio record: `952 / 2475 ≈ 0.384646`
     - Tier 1 (`p7`, 7 ratios): `624 / 1621 ≈ 0.384948` (`30.97%` of gap closed)
     - Tier 2 (`p9`, 9 ratios): `2458 / 6383 ≈ 0.385085` (`45.15%` of gap closed)
-    - Tier 3 (`p12`, 12 ratios, **WORLD RECORD**): `1616 / 4195 ≈ 0.385221` (`59.046%` of gap closed)
+    - Tier 3 (`p12`, 12 ratios): `1616 / 4195 ≈ 0.385221` (`59.046%` of gap closed)
     - Certified Følner upper bound (`Angle14`, rigid through `[0, 36]`): `7776 / 20165 ≈ 0.385619`. -/
 theorem three_tier_world_record_ledger :
     -- Tier 1 (`p7`) gap closure > 30.97%

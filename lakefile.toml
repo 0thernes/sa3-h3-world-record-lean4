@@ -1,5 +1,5 @@
 name = "SA3Record"
-version = "1.0.0"
+version = "1.0.4-dev"
 defaultTargets = ["SA3Record", "PalomarSolution", "VerifyAxioms"]
 
 [[lean_lib]]

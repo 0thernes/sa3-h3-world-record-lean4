@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Cutting-Plane HiGHS + Rust Exact Solver for Sherali-Adams Round-3 on H_3([N]) (Dossier Point 26).
-Goal: Beat 7776/20165 = 0.3856186461691049 and extract an exact rational integer-weighted dual
-certificate suitable for zero-Mathlib Lean 4.35.0 certification!
+Exploratory floating-point cutting planes for the round-three affine model.
+The integer upper inequality is checked separately by scripts/verify_upper.py.
 
 Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
 SPDX-License-Identifier: Apache-2.0
 """
 from __future__ import annotations
-import json, subprocess, time
+import json, os, subprocess, time
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
@@ -19,7 +18,7 @@ from scipy.optimize import linprog
 from scipy.sparse import csc_matrix
 
 HERE = Path(__file__).resolve().parent
-SEP_EXE = HERE / "sa3_sep.exe"
+SEP_EXE = HERE / ("sa3_sep.exe" if os.name == "nt" else "sa3_sep")
 
 
 def canonical_code(sites):
@@ -67,7 +66,7 @@ def lift_vector(a, d, x, y, z, mask):
 
 def main():
     # Seed with Angle14's 35 rows + all primitive lifts up to W=12!
-    a14 = json.loads(Path(r"L:\Erdos 142\01_Canonical_Repos\erdos-142-atlas\lab\sa3-angle14\upper.json").read_text())
+    a14 = json.loads((HERE.parent / "data" / "angle14-upper.json").read_text(encoding="utf8"))
     row_specs = set()
     for w, a, d, x, y, z, mask in a14:
         row_specs.add((a, d, x, y, z, mask))
