@@ -22,6 +22,8 @@ This study concerns a linear programming relaxation for the hypergraph of three-
 
 Relative to the [Angle14](https://github.com/0thernes/erdos-142-atlas/tree/8be1b5432482fc5adaedc55bc7e7a530b051c721/lab/sa3-angle14) comparison interval, the exact fraction traversed is $600917/1017707\approx59.046169\%$. The remaining numerical difference is $6736/16918435$. These are comparisons to a specific baseline. We make no mathematical priority claim.
 
+The [Zenodo template](.zenodo.json) follows the [cited source edition](https://github.com/0thernes/sa3-h3-world-record-lean4/tree/79a3d8564d5b0de13d059b37412b029aa21e9fd9). The [metadata precedence rule](https://help.zenodo.org/docs/vcs/describe-software/zenodo-json/) makes this file decisive for automated deposits. Before another release, check the title, version and date together. Existing deposits retain their own labels.
+
 ## Quick checks
 
 Run from the repository root with Python 3.12, Lean 4.35.0 through elan and a Rust compiler.

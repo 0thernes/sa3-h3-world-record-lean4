@@ -19,8 +19,33 @@ def read(name):
     return (ROOT / name).read_text(encoding="utf8")
 
 
+def check_template(citation, template):
+    """Require the deposit label to identify the same source edition as CFF."""
+    for key, field in (("version", "version"), ("date-released", "publication_date"),
+                       ("title", "title")):
+        lines = re.findall(r'^' + re.escape(key) + r': "([^"\n]+)"[ \t]*$', citation, re.M)
+        require(len(lines) == 1 and lines[0] == template.get(field), f"Metadata drift in {key}")
+
+
+def check_metadata():
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    template = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    check_template(citation, template)
+    for key in ("title", "version", "publication_date"):
+        try:
+            check_template(citation, {**template, key: None})
+        except ValueError:
+            continue
+        raise RuntimeError(f"Accepted missing metadata for {key}")
+    print("Verified title, edition and issue date with three negative controls.")
+
+
 def verify():
-    raw = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+    verify_paths(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT))
+
+
+def verify_paths(raw):
+    check_metadata()
     tracked = {p.decode("utf8") for p in raw.split(b"\0") if p}
     manifest = "CHECKSUMS.sha256"
     hashes = {}

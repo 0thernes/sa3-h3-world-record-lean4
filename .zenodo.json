@@ -1,7 +1,7 @@
 {
-  "title": "A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Affine Rigidity & Upper-Endpoint Stability in Lean 4.35.0",
+  "title": "A twelve-ratio certificate for the round-three Sherali–Adams relaxation of three-term progression avoidance",
   "upload_type": "software",
-  "description": "Machine-checked research artifact for Erdos Problem #142 sub-frontier: A World-Record 1616/4195 Round-3 Sherali-Adams Lower Bound on H_3(N), Universal Two-Special-Face Affine Rigidity & Upper-Endpoint Stability in Lean 4.35.0. Erdos Problem #142 itself remains open. See README.md, CLAIMS.md, LIMITATIONS.md, and CHECKSUMS.sha256 for complete verification boundaries.",
+  "description": "An unrefereed study of a twelve-ratio construction for a round-three Sherali–Adams relaxation. The lower bound 1616/4195 depends on a written reduction and an external integer enumeration. The original assertion of exact finite-window optimality has been withdrawn. See the subsequent correction on main for the scope of the Lean results and the remaining open question.",
   "creators": [
     {
       "name": "Donahue, Alexander Stephen",
@@ -11,7 +11,7 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "keywords": [
     "Erdos Problem 142",
     "Sherali-Adams hierarchy",
@@ -21,9 +21,11 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/0thernes/sa3-h3-world-record-lean4",
+      "identifier": "https://github.com/0thernes/sa3-h3-world-record-lean4/tree/79a3d8564d5b0de13d059b37412b029aa21e9fd9",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
-  ]
+  ],
+  "publication_date": "2026-12-16",
+  "notes": "This metadata identifies the cited release at https://github.com/0thernes/sa3-h3-world-record-lean4/tree/79a3d8564d5b0de13d059b37412b029aa21e9fd9. Cite the exact checkout for any later corrections. A change to this template leaves previously archived deposits unchanged."
 }
