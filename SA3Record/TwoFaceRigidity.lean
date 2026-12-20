@@ -13,8 +13,8 @@ Proves two structural theorems underlying the `1616 / 4195` Round-3 Sherali-Adam
 construction, using zero Mathlib, zero `sorry`, zero `native_decide`:
 
 1. **Universal Two-Ratio-Face Rigidity (`two_ratio_face_unique_ray`)**:
-   For ANY positive gap triple `(x, y, z) ∈ ℕ_+^3` and ANY two distinct triple faces among the
-   four faces `{(x, y), (x, y+z), (x+y, z), (y, z)}` constrained to ANY positive integer ratios
+   For a positive gap triple `(x, y, z) ∈ ℕ_+^3` and two faces in increasing index order among the
+   four faces `{(x, y), (x, y+z), (x+y, z), (y, z)}` constrained to positive integer ratios
    `(p₁ : q₁)` and `(p₂ : q₂)`, the resulting `2 × 3` homogeneous linear system has a strictly
    nonzero cross-product vector `(v_x, v_y, v_z) ∈ ℤ^3`, forcing `(x, y, z)` onto a unique
    1-dimensional rational ray (`v_z * x = v_x * z`, `v_z * y = v_y * z`, `v_y * x = v_x * y`,
@@ -236,14 +236,12 @@ theorem quadKind1Table_well_formed :
     quadKind1Table.length = 146 ∧ quadKind1Table.all quad1EntryValid = true := by
   decide
 
-/-- Exact integer arithmetic audit of the complete `SA_3(H_3)` lower/upper progression:
-    - Rook baseline: `8 / 21 ≈ 0.380952`
-    - Prior `SA_3` 1-ratio baseline: `53 / 138 ≈ 0.384058`
-    - Prior `Angle14` 6-ratio record: `952 / 2475 ≈ 0.384646`
-    - Tier 1 (`p7`, 7 ratios): `624 / 1621 ≈ 0.384948` (`30.97%` of gap closed)
-    - Tier 2 (`p9`, 9 ratios): `2458 / 6383 ≈ 0.385085` (`45.15%` of gap closed)
-    - Tier 3 (`p12`, 12 ratios): `1616 / 4195 ≈ 0.385221` (`59.046%` of gap closed)
-    - Certified Følner upper bound (`Angle14`, rigid through `[0, 36]`): `7776 / 20165 ≈ 0.385619`. -/
+/-- Arithmetic comparisons for three candidate densities.
+    The reference endpoints are `952 / 2475` (the six-ratio assignment)
+    and `7776 / 20165` (the Angle14 upper inequality for affine moments).
+    The three comparisons use `624 / 1621`, `2458 / 6383` and `1616 / 4195`.
+    The inequalities below compare numbers. They establish neither
+    feasibility nor an exact optimum on any finite interval. -/
 theorem three_tier_world_record_ledger :
     -- Tier 1 (`p7`) gap closure > 30.97%
     (624 * 2475 - 952 * 1621) * 10000 * 9981675 > 3097 * 9704 * (1621 * 2475) ∧
